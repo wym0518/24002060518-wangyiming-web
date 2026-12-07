@@ -53,6 +53,7 @@
     <main class="wang-admin__content">
       <div class="wang-admin__pagehead">
     <div><h1>用户管理</h1><p>管理注册客户资料、账号状态与角色权限。禁用账号会立即使其登录态失效。</p></div>
+    <button type="button" class="wang-btn wang-btn--primary wang-btn--sm" id="wangUserAdd"><i class="wang-icon icon-check"></i>新增用户</button>
   </div>
   <section class="wang-card">
     <div class="wang-card__head" style="padding-bottom:16px">
@@ -74,12 +75,14 @@
     <div class="wang-admin-modal__mask" data-close></div>
     <div class="wang-admin-modal__box" style="max-width:560px">
       <div class="wang-admin-modal__head">
-        <div><h3>编辑用户</h3><p>修改资料、角色与账号状态</p></div>
+        <div><h3 id="wangUserModalTitle">编辑用户</h3><p>修改资料、角色与账号状态</p></div>
         <button type="button" class="wang-admin-modal__close" data-close aria-label="关闭"><i class="wang-icon icon-close"></i></button>
       </div>
       <form id="wangUserForm" novalidate>
         <div class="wang-admin-modal__body">
           <div class="wang-formgrid">
+            <div class="wang-field" id="uUsernameField"><label class="wang-field__label" for="uUsername">用户名 *</label><input class="wang-input" id="uUsername" maxlength="20" placeholder="字母开头，4-20 位"></div>
+            <div class="wang-field" id="uPasswordField"><label class="wang-field__label" for="uPassword">初始密码 *</label><input class="wang-input" id="uPassword" type="password" maxlength="20" placeholder="8-20 位字母与数字"></div>
             <div class="wang-field"><label class="wang-field__label" for="uRealName">姓名</label><input class="wang-input" id="uRealName" maxlength="20"></div>
             <div class="wang-field"><label class="wang-field__label" for="uPhone">手机号</label><input class="wang-input" id="uPhone" maxlength="11"></div>
             <div class="wang-field wang-field--span2"><label class="wang-field__label" for="uEmail">邮箱</label><input class="wang-input" id="uEmail" maxlength="60"></div>

@@ -715,6 +715,28 @@ async function wangHandleApi(req, res, url) {
       return wangOk(res, { total, page, size, totalPages: Math.ceil(total / size) || 1, list });
     }
 
+    if (p === '/api/admin/users' && method === 'POST') {
+      const username = String(body.username || '').trim();
+      const password = String(body.password || '');
+      const realName = String(body.real_name || '').trim();
+      const phone = String(body.phone || '').trim();
+      const email = String(body.email || '').trim();
+      const role = body.role === 'admin' ? 'admin' : 'user';
+      const status = Number(body.status) === 0 ? 0 : 1;
+      if (!/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(username)) return wangFail(res, 400, '用户名需以字母开头，4-20 位字母、数字或下划线');
+      if (!/^(?=.*[A-Za-z])(?=.*\d)\S{8,20}$/.test(password)) return wangFail(res, 400, '密码需为 8-20 位，且同时包含字母与数字');
+      if (!realName) return wangFail(res, 400, '姓名不能为空');
+      if (!/^1[3-9]\d{9}$/.test(phone)) return wangFail(res, 400, '请输入正确的 11 位手机号');
+      if (email && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(email)) return wangFail(res, 400, '邮箱格式不正确');
+      if (wangDb.prepare('SELECT id FROM wang_users WHERE username = ?').get(username)) return wangFail(res, 409, '用户名已被注册');
+      const { salt, hash } = wangHashPassword(password);
+      const info = wangDb.prepare(`
+        INSERT INTO wang_users (username, password_hash, salt, real_name, phone, email, role, status, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(username, hash, salt, realName, phone, email, role, status, wangNow());
+      return wangOk(res, { id: Number(info.lastInsertRowid) }, '用户新增成功');
+    }
+
     const adminUserMatch = p.match(/^\/api\/admin\/users\/(\d+)$/);
     if (adminUserMatch && method === 'PUT') {
       const id = Number(adminUserMatch[1]);
@@ -760,7 +782,34 @@ async function wangHandleApi(req, res, url) {
       return wangOk(res, { total, page, size, totalPages: Math.ceil(total / size) || 1, list });
     }
 
+    if (p === '/api/admin/messages' && method === 'POST') {
+      const nickname = String(body.nickname || '').trim() || '管理员补录';
+      const question = String(body.question || '').trim();
+      const answer = String(body.answer || '').trim();
+      const intent = String(body.intent || '').trim() || '综合咨询';
+      if (!question || !answer) return wangFail(res, 400, '问题与回答不能为空');
+      const info = wangDb.prepare(`
+        INSERT INTO wang_messages (user_id, nickname, question, answer, intent, source, created_at)
+        VALUES (NULL, ?, ?, ?, ?, 'manual', ?)
+      `).run(nickname, question, answer, intent, wangNow());
+      return wangOk(res, { id: Number(info.lastInsertRowid) }, '记录已新增');
+    }
+
     const adminMessageMatch = p.match(/^\/api\/admin\/messages\/(\d+)$/);
+    if (adminMessageMatch && method === 'PUT') {
+      const id = Number(adminMessageMatch[1]);
+      const row = wangDb.prepare('SELECT * FROM wang_messages WHERE id = ?').get(id);
+      if (!row) return wangFail(res, 404, '记录不存在', 404);
+      const nickname = String(body.nickname ?? row.nickname).trim() || row.nickname;
+      const question = String(body.question ?? row.question).trim();
+      const answer = String(body.answer ?? row.answer).trim();
+      const intent = String(body.intent ?? row.intent).trim() || row.intent;
+      if (!question || !answer) return wangFail(res, 400, '问题与回答不能为空');
+      wangDb.prepare('UPDATE wang_messages SET nickname = ?, question = ?, answer = ?, intent = ? WHERE id = ?')
+        .run(nickname, question, answer, intent, id);
+      return wangOk(res, null, '记录已保存');
+    }
+
     if (adminMessageMatch && method === 'DELETE') {
       const info = wangDb.prepare('DELETE FROM wang_messages WHERE id = ?').run(Number(adminMessageMatch[1]));
       if (!info.changes) return wangFail(res, 404, '记录不存在', 404);

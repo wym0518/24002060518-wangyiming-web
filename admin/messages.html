@@ -53,7 +53,10 @@
     <main class="wang-admin__content">
       <div class="wang-admin__pagehead">
     <div><h1>智能客服咨询记录</h1><p>查看用户真实提问与 AI 回答，可搜索、查看详情与删除记录。</p></div>
-    <span class="wang-admin__mode" id="wangAdminMsgMode"><i></i>记录实时写入</span>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="wang-admin__mode" id="wangAdminMsgMode"><i></i>记录实时写入</span>
+      <button type="button" class="wang-btn wang-btn--primary wang-btn--sm" id="wangMessageAdd"><i class="wang-icon icon-check"></i>新增记录</button>
+    </div>
   </div>
   <section class="wang-card">
     <div class="wang-card__head" style="padding-bottom:16px">
@@ -75,16 +78,23 @@
     <div class="wang-admin-modal__mask" data-close></div>
     <div class="wang-admin-modal__box" style="max-width:680px">
       <div class="wang-admin-modal__head">
-        <div><h3>咨询详情</h3><p id="wangMessageMeta">--</p></div>
+        <div><h3 id="wangMessageModalTitle">咨询记录详情</h3><p id="wangMessageMeta">可编辑问题、回答与意图</p></div>
         <button type="button" class="wang-admin-modal__close" data-close aria-label="关闭"><i class="wang-icon icon-close"></i></button>
       </div>
-      <div class="wang-admin-modal__body">
-        <p style="font-size:11.5px;color:var(--wang-muted-light);margin-bottom:6px">用户提问</p>
-        <p id="wangMessageQuestion" style="font-size:14px;line-height:1.9;padding:14px 16px;background:var(--wang-green-50);border-radius:6px;margin-bottom:18px"></p>
-        <p style="font-size:11.5px;color:var(--wang-muted-light);margin-bottom:6px">客服回答</p>
-        <p id="wangMessageAnswer" style="font-size:13.5px;line-height:2;padding:14px 16px;border:1px solid var(--wang-line);border-radius:6px;white-space:pre-wrap"></p>
-      </div>
-      <div class="wang-admin-modal__foot"><button type="button" class="wang-btn wang-btn--sm wang-btn--primary" data-close>关闭</button></div>
+      <form id="wangMessageForm" novalidate>
+        <div class="wang-admin-modal__body">
+          <div class="wang-formgrid">
+            <div class="wang-field"><label class="wang-field__label" for="mNickname">提问人</label><input class="wang-input" id="mNickname" maxlength="20" value="管理员补录"></div>
+            <div class="wang-field"><label class="wang-field__label" for="mIntent">咨询意图</label><input class="wang-input" id="mIntent" maxlength="20" placeholder="如：利率查询"></div>
+            <div class="wang-field wang-field--span2"><label class="wang-field__label" for="mQuestion">用户提问 *</label><textarea class="wang-input" id="mQuestion" placeholder="请输入用户问题"></textarea></div>
+            <div class="wang-field wang-field--span2"><label class="wang-field__label" for="mAnswer">客服回答 *</label><textarea class="wang-input" id="mAnswer" style="height:120px" placeholder="请输入回答内容"></textarea></div>
+          </div>
+        </div>
+        <div class="wang-admin-modal__foot">
+          <button type="button" class="wang-btn wang-btn--sm wang-btn--ghost" data-close>取消</button>
+          <button type="submit" class="wang-btn wang-btn--sm wang-btn--primary" id="wangMessageSubmit">保存记录</button>
+        </div>
+      </form>
     </div>
   </div>
     </main>

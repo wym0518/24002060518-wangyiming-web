@@ -18,6 +18,8 @@
   const kwEl = document.getElementById('wangUserKw');
 
   const fields = {
+    username: document.getElementById('uUsername'),
+    password: document.getElementById('uPassword'),
     real_name: document.getElementById('uRealName'),
     phone: document.getElementById('uPhone'),
     email: document.getElementById('uEmail'),
@@ -60,18 +62,31 @@
 
   function openForm(user) {
     form.reset();
-    form.dataset.id = String(user.id);
-    fields.real_name.value = user.real_name || '';
-    fields.phone.value = user.phone || '';
-    fields.email.value = user.email || '';
-    fields.role.value = user.role;
-    fields.status.value = String(user.status);
+    form.querySelectorAll('.wang-field').forEach((f) => f.classList.remove('is-error'));
+    document.getElementById('uUsernameField').style.display = '';
+    document.getElementById('uPasswordField').style.display = '';
+    if (user) {
+      document.getElementById('wangUserModalTitle').textContent = '编辑用户 · ' + user.username;
+      document.getElementById('uUsernameField').style.display = 'none';
+      document.getElementById('uPasswordField').style.display = 'none';
+      form.dataset.id = String(user.id);
+      fields.real_name.value = user.real_name || '';
+      fields.phone.value = user.phone || '';
+      fields.email.value = user.email || '';
+      fields.role.value = user.role;
+      fields.status.value = String(user.status);
+    } else {
+      document.getElementById('wangUserModalTitle').textContent = '新增用户';
+      delete form.dataset.id;
+      fields.role.value = 'user';
+      fields.status.value = '1';
+    }
     admin.openModal('wangUserModal');
   }
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!form.dataset.id) return;
+    const isEdit = !!form.dataset.id;
     const payload = {
       real_name: fields.real_name.value.trim(),
       phone: fields.phone.value.trim(),
@@ -79,12 +94,21 @@
       role: fields.role.value,
       status: Number(fields.status.value)
     };
+    if (!isEdit) {
+      payload.username = fields.username.value.trim();
+      payload.password = fields.password.value;
+      if (!/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(payload.username)) { ui.toast('用户名需以字母开头，4-20 位字母、数字或下划线', 'error'); return; }
+      if (!/^(?=.*[A-Za-z])(?=.*\d)\S{8,20}$/.test(payload.password)) { ui.toast('初始密码需为 8-20 位，且同时包含字母与数字', 'error'); return; }
+    }
     if (!payload.real_name) { ui.toast('姓名不能为空', 'error'); return; }
     if (!/^1[3-9]\d{9}$/.test(payload.phone)) { ui.toast('手机号格式不正确', 'error'); return; }
     if (payload.email && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(payload.email)) { ui.toast('邮箱格式不正确', 'error'); return; }
 
-    api.put('/api/admin/users/' + form.dataset.id, payload).then(() => {
-      ui.toast('用户信息已保存');
+    const request = isEdit
+      ? api.put('/api/admin/users/' + form.dataset.id, payload)
+      : api.post('/api/admin/users', payload);
+    request.then(() => {
+      ui.toast(isEdit ? '用户信息已保存' : '用户已新增');
       admin.closeModal('wangUserModal');
       load();
     }).catch((err) => ui.toast(err.message, 'error'));
@@ -111,6 +135,7 @@
   });
 
   kwEl.addEventListener('input', ui.debounce(() => { state.kw = kwEl.value.trim(); state.page = 1; load(); }, 350));
+  document.getElementById('wangUserAdd').addEventListener('click', () => openForm(null));
 
   load();
 })();
