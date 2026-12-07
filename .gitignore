@@ -1,0 +1,28 @@
+# 依赖与构建产物
+node_modules/
+package-lock.json
+
+# 本地数据库（由 schema.sql + 种子数据自动重建）
+backend/wang.db
+backend/wang.db-wal
+backend/wang.db-shm
+
+# 环境变量与密钥
+.env
+.env.*
+
+# 日志与临时文件
+*.log
+server.log
+server.err.log
+_report_template.txt
+
+# 构建脚本与草稿（不随源码提交）
+_build/
+.uploads/
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
