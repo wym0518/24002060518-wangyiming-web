@@ -17,6 +17,7 @@ const {
   wangToken, wangReadBody, wangGetToken
 } = require('./util');
 const { wangAsk, wangLlmConfig } = require('./llm');
+const { wangRiskAssess } = require('./risk');
 
 const wangPort = Number(process.env.PORT || 5173);
 const wangRoot = path.resolve(__dirname, '..');
@@ -202,6 +203,7 @@ function wangAdminStats() {
   const messageCount = wangDb.prepare('SELECT COUNT(*) AS n FROM wang_messages').get().n;
   const categoryCount = wangDb.prepare('SELECT COUNT(*) AS n FROM wang_categories').get().n;
   const favoriteCount = wangDb.prepare('SELECT COUNT(*) AS n FROM wang_favorites').get().n;
+  const assessmentCount = wangDb.prepare('SELECT COUNT(*) AS n FROM wang_assessments').get().n;
 
   const categoryDist = wangDb.prepare(`
     SELECT c.name, COUNT(p.id) AS value
@@ -236,9 +238,14 @@ function wangAdminStats() {
     SELECT intent AS name, COUNT(*) AS value FROM wang_messages GROUP BY intent ORDER BY value DESC LIMIT 6
   `).all();
 
+  const assessmentDist = wangDb.prepare(`
+    SELECT risk_label AS name, COUNT(*) AS value
+    FROM wang_assessments GROUP BY risk_level ORDER BY risk_level
+  `).all();
+
   return {
-    cards: { productCount, userCount, messageCount, categoryCount, favoriteCount },
-    categoryDist, riskDist, registerTrend, topProducts, intentDist,
+    cards: { productCount, userCount, messageCount, categoryCount, favoriteCount, assessmentCount },
+    categoryDist, riskDist, registerTrend, topProducts, intentDist, assessmentDist,
     llmMode: wangLlmConfig.apiKey ? 'remote' : 'local'
   };
 }
@@ -398,6 +405,34 @@ async function wangHandleApi(req, res, url) {
       messageCount: wangDb.prepare('SELECT COUNT(*) AS n FROM wang_messages').get().n,
       cityCount: wangDb.prepare('SELECT COUNT(DISTINCT city) AS n FROM wang_branches').get().n
     });
+  }
+
+  if (p === '/api/risk/assess' && method === 'POST') {
+    const answers = Array.isArray(body.answers) ? body.answers.map((n) => Number(n)) : [];
+    if (answers.length !== 5 || answers.some((n) => !Number.isInteger(n) || n < 1 || n > 4)) {
+      return wangFail(res, 400, '请完成全部 5 道测评题');
+    }
+    const user = wangGetUser(req);
+    const result = wangRiskAssess(answers);
+    const nickname = user ? (user.real_name || user.username) : '访客';
+    wangDb.prepare(`
+      INSERT INTO wang_assessments (user_id, nickname, score, risk_level, risk_label, answers, top_product_id, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      user ? user.id : null, nickname, result.score, result.risk_level, result.risk_label,
+      JSON.stringify(answers), result.recommendations[0] ? result.recommendations[0].id : null, wangNow()
+    );
+    return wangOk(res, { ...result, saved: !!user, assessed_at: wangNow() }, '测评完成');
+  }
+
+  if (p === '/api/risk/latest' && method === 'GET') {
+    const user = wangRequireLogin(req, res);
+    if (!user) return;
+    const row = wangDb.prepare(`
+      SELECT id, score, risk_level, risk_label, created_at FROM wang_assessments
+      WHERE user_id = ? ORDER BY id DESC LIMIT 1
+    `).get(user.id);
+    return wangOk(res, row || null);
   }
 
   if (p === '/api/ai/chat' && method === 'POST') {

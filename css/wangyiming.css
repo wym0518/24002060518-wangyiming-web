@@ -1518,3 +1518,146 @@ table { border-collapse: collapse; width: 100%; }
   .wang-detail__features { grid-template-columns: 1fr; }
   .wang-detail__intro, .wang-detail__panel { padding-left: 24px; padding-right: 24px; }
 }
+
+/* ==========================================================================
+   风险测评与智能产品匹配
+   ========================================================================== */
+.wang-risk { padding: 6px 0 96px; }
+.wang-risk__grid { display: grid; grid-template-columns: 1fr 322px; gap: 30px; align-items: start; }
+
+.wang-quiz { background: #fff; border: 1px solid var(--wang-line); border-radius: var(--wang-radius); overflow: hidden; }
+.wang-quiz__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding: 26px 30px 18px; border-bottom: 1px solid var(--wang-line); }
+.wang-quiz__head h2 { font-family: var(--wang-font-display); font-size: 23px; letter-spacing: 0.04em; }
+.wang-quiz__head p { font-size: 12.5px; color: var(--wang-muted); margin-top: 6px; }
+.wang-quiz__progress { text-align: right; flex-shrink: 0; }
+.wang-quiz__progress strong { font-family: var(--wang-font-number); font-size: 26px; color: var(--wang-green-700); line-height: 1; }
+.wang-quiz__progress span { display: block; font-size: 10.5px; color: var(--wang-muted-light); margin-top: 4px; letter-spacing: 0.08em; }
+
+.wang-quiz__bar { height: 4px; background: var(--wang-line); }
+.wang-quiz__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--wang-green-600), var(--wang-gold-500)); transition: width 0.4s var(--wang-ease); }
+
+.wang-quiz__body { padding: 4px 30px 0; }
+.wang-quiz__item { padding: 22px 0 20px; border-bottom: 1px dashed var(--wang-line); }
+.wang-quiz__item:last-child { border-bottom: 0; }
+.wang-quiz__title { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+.wang-quiz__no { width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: var(--wang-green-50); color: var(--wang-green-700); font-family: var(--wang-font-number); font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+.wang-quiz__title h3 { font-size: 15px; font-weight: 600; line-height: 1.6; }
+.wang-quiz__title p { font-size: 11.5px; color: var(--wang-muted-light); margin-top: 2px; }
+
+.wang-quiz__opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-left: 40px; }
+.wang-quiz__opt { position: relative; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--wang-line); border-radius: 5px; font-size: 13px; color: #3A4A42; cursor: pointer; transition: all 0.25s var(--wang-ease); }
+.wang-quiz__opt input { position: absolute; opacity: 0; pointer-events: none; }
+.wang-quiz__opt i { width: 16px; height: 16px; flex-shrink: 0; border: 1px solid var(--wang-line-dark); border-radius: 50%; position: relative; transition: border-color 0.25s var(--wang-ease); }
+.wang-quiz__opt i::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--wang-green-600); transform: scale(0); transition: transform 0.2s var(--wang-ease); }
+.wang-quiz__opt:hover { border-color: var(--wang-green-500); background: var(--wang-green-50); }
+.wang-quiz__opt.is-selected { border-color: var(--wang-green-700); background: var(--wang-green-50); color: var(--wang-green-800); font-weight: 500; }
+.wang-quiz__opt.is-selected i { border-color: var(--wang-green-700); }
+.wang-quiz__opt.is-selected i::after { transform: scale(1); }
+
+.wang-quiz__foot { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 22px 30px 26px; background: #FAFBF9; border-top: 1px solid var(--wang-line); }
+.wang-quiz__foot p { font-size: 11.5px; color: var(--wang-muted-light); display: flex; align-items: center; gap: 7px; line-height: 1.7; }
+.wang-quiz__foot p .wang-icon { color: var(--wang-gold-600); font-size: 13px; }
+
+.wang-risk__aside { display: grid; gap: 16px; position: sticky; top: calc(var(--wang-header-h) + 20px); }
+.wang-risk__card { background: #fff; border: 1px solid var(--wang-line); border-radius: 8px; padding: 22px 22px 20px; }
+.wang-risk__card h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: 0.04em; margin-bottom: 12px; }
+.wang-risk__card h3 .wang-icon { color: var(--wang-gold-600); font-size: 14px; }
+.wang-risk__card li, .wang-risk__card > p { font-size: 12px; color: var(--wang-muted); line-height: 1.9; }
+.wang-risk__card ul { display: grid; gap: 8px; }
+.wang-risk__card li { display: flex; gap: 8px; align-items: flex-start; }
+.wang-risk__card li .wang-icon { color: var(--wang-green-600); font-size: 11px; margin-top: 6px; }
+.wang-risk__levels { display: grid; gap: 13px; }
+.wang-risk__level { display: flex; gap: 10px; align-items: flex-start; }
+.wang-risk__level b { width: 30px; flex-shrink: 0; font-family: var(--wang-font-number); font-size: 18px; color: var(--wang-gold-700); line-height: 1.2; }
+.wang-risk__level strong { display: block; font-size: 12.5px; }
+.wang-risk__level p { font-size: 11px; color: var(--wang-muted-light); line-height: 1.7; margin-top: 2px; }
+.wang-risk__card--dark { background: var(--wang-green-900); border-color: transparent; }
+.wang-risk__card--dark h3 { color: var(--wang-gold-300); }
+.wang-risk__card--dark > p { color: rgba(255, 255, 255, 0.62); }
+
+/* 测评结果 */
+.wang-risk-result { margin-top: 32px; background: #fff; border: 1px solid var(--wang-line); border-radius: var(--wang-radius); overflow: hidden; }
+.wang-result__hero { display: grid; grid-template-columns: 220px 1fr 262px; gap: 30px; align-items: center; padding: 34px 36px; background: linear-gradient(135deg, var(--wang-green-950), var(--wang-green-700)); color: #fff; position: relative; overflow: hidden; }
+.wang-result__hero::after { content: ""; position: absolute; right: -120px; top: -160px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(198, 164, 94, 0.2), transparent 70%); }
+.wang-result__hero > * { position: relative; z-index: 1; }
+.wang-gauge { position: relative; width: 176px; height: 176px; margin: 0 auto; }
+.wang-gauge canvas { width: 176px; height: 176px; display: block; }
+.wang-gauge__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.wang-gauge__center strong { font-family: var(--wang-font-number); font-size: 40px; line-height: 1; color: var(--wang-gold-300); }
+.wang-gauge__center span { font-size: 10.5px; color: rgba(255, 255, 255, 0.45); margin-top: 5px; letter-spacing: 0.08em; }
+.wang-result__intro h2 { font-family: var(--wang-font-display); font-size: 30px; letter-spacing: 0.08em; color: var(--wang-gold-300); margin: 4px 0 10px; }
+.wang-result__intro > p { font-size: 12.5px; line-height: 1.9; color: rgba(255, 255, 255, 0.66); max-width: 520px; }
+.wang-result__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.wang-result__chips span { font-size: 11px; color: var(--wang-gold-300); border: 1px solid rgba(198, 164, 94, 0.35); padding: 4px 10px; border-radius: 3px; }
+
+.wang-result__alloc { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 6px; padding: 18px 18px 14px; }
+.wang-result__alloc h3 { font-size: 11.5px; letter-spacing: 0.12em; color: var(--wang-gold-300); margin-bottom: 14px; }
+.wang-alloc { margin-bottom: 12px; }
+.wang-alloc__row { display: flex; justify-content: space-between; font-size: 11.5px; color: rgba(255, 255, 255, 0.7); margin-bottom: 5px; }
+.wang-alloc__row strong { font-family: var(--wang-font-number); color: var(--wang-gold-300); font-size: 13px; }
+.wang-alloc__bar { height: 5px; background: rgba(255, 255, 255, 0.12); border-radius: 3px; overflow: hidden; }
+.wang-alloc__bar i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--wang-gold-500), var(--wang-gold-300)); }
+
+.wang-result__body { padding: 30px 34px 32px; }
+.wang-result__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+.wang-result__head h3 { font-family: var(--wang-font-display); font-size: 22px; letter-spacing: 0.04em; }
+.wang-result__head p { font-size: 12px; color: var(--wang-muted-light); }
+.wang-recgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.wang-rec { display: flex; flex-direction: column; border: 1px solid var(--wang-line); border-radius: 8px; overflow: hidden; transition: transform 0.3s var(--wang-ease), box-shadow 0.3s var(--wang-ease), border-color 0.3s var(--wang-ease); background: #fff; }
+.wang-rec:hover { transform: translateY(-4px); border-color: var(--wang-green-500); box-shadow: var(--wang-shadow-sm); }
+.wang-rec__media { position: relative; height: 112px; overflow: hidden; background: var(--wang-green-900); }
+.wang-rec__media img { width: 100%; height: 100%; object-fit: cover; }
+.wang-rec__match { position: absolute; left: 10px; top: 10px; background: rgba(255, 255, 255, 0.94); color: var(--wang-green-800); font-family: var(--wang-font-number); font-size: 11.5px; padding: 4px 9px; border-radius: 3px; }
+.wang-rec__match b { color: var(--wang-gold-700); font-size: 14px; }
+.wang-rec__body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1; }
+.wang-rec__body h4 { font-size: 14.5px; line-height: 1.5; margin-bottom: 4px; }
+.wang-rec__body p { font-size: 11.5px; color: var(--wang-muted-light); }
+.wang-rec__reasons { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.wang-rec__reasons span { font-size: 10px; color: var(--wang-green-700); background: var(--wang-green-50); border: 1px solid var(--wang-green-100); padding: 2px 6px; border-radius: 2px; }
+.wang-rec__foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; }
+.wang-rec__foot strong { font-family: var(--wang-font-number); font-size: 17px; color: var(--wang-gold-700); }
+.wang-rec__foot a, .wang-rec__foot span { font-size: 11.5px; color: var(--wang-green-700); display: inline-flex; align-items: center; gap: 4px; }
+.wang-rec__foot a:hover { color: var(--wang-gold-600); }
+
+.wang-result__actions { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--wang-line); flex-wrap: wrap; }
+.wang-result__actions > div { display: flex; gap: 12px; align-items: center; }
+.wang-result__saved { font-size: 12px; color: var(--wang-green-700); display: inline-flex; align-items: center; gap: 6px; }
+.wang-result__saved .wang-icon { font-size: 12px; }
+.wang-result__saved a { color: var(--wang-green-700); text-decoration: underline; }
+
+.wang-risk__loading { padding: 60px 20px; text-align: center; color: var(--wang-muted); font-size: 13px; }
+.wang-risk__loading i { display: inline-block; width: 22px; height: 22px; border: 2px solid var(--wang-line); border-top-color: var(--wang-green-600); border-radius: 50%; animation: wangSpin 0.8s linear infinite; margin-bottom: 12px; }
+@keyframes wangSpin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1280px) {
+  .wang-logo__en { display: none; }
+  .wang-logo__mark { width: 38px; height: 38px; }
+  .wang-logo__cn { font-size: 18px; letter-spacing: 0.1em; }
+  .wang-nav__link { padding: 0 8px; font-size: 12.5px; }
+  .wang-nav__link::after { left: 8px; right: 8px; }
+  .wang-header__actions { gap: 8px; }
+  .wang-header__actions .wang-btn { height: 34px; padding: 0 14px; font-size: 12px; }
+  .wang-header__login { font-size: 12.5px; }
+}
+
+@media (max-width: 1080px) {
+  .wang-nav__link:nth-child(3), .wang-nav__link:nth-child(8) { display: none; }
+  .wang-risk__grid { grid-template-columns: 1fr; }
+  .wang-risk__aside { position: static; grid-template-columns: 1fr 1fr; }
+  .wang-risk__card--dark { grid-column: 1 / -1; }
+  .wang-result__hero { grid-template-columns: 176px 1fr; }
+  .wang-result__alloc { grid-column: 1 / -1; }
+}
+
+@media (max-width: 860px) {
+  .wang-quiz__head { flex-direction: column; align-items: flex-start; }
+  .wang-quiz__progress { text-align: left; }
+  .wang-quiz__body { padding-left: 20px; padding-right: 20px; }
+  .wang-quiz__opts { grid-template-columns: 1fr; padding-left: 0; }
+  .wang-quiz__foot { flex-direction: column; align-items: flex-start; padding-left: 20px; padding-right: 20px; }
+  .wang-risk__aside { grid-template-columns: 1fr; }
+  .wang-result__hero { grid-template-columns: 1fr; padding: 26px; }
+  .wang-result__body { padding: 24px 20px; }
+  .wang-recgrid { grid-template-columns: 1fr; }
+  .wang-result__actions { flex-direction: column; align-items: flex-start; }
+}

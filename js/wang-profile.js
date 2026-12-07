@@ -62,6 +62,18 @@
       <div class="wang-asset"><span>累计收益（元）</span><strong>${ui.formatMoney(data.profit)}<small>元</small></strong></div>`;
   }).catch(() => {});
 
+  /* ------------------------------ 最近风险测评 ------------------------------ */
+  const riskRow = document.getElementById('wangProfileRisk');
+  if (riskRow) {
+    api.get('/api/risk/latest').then((data) => {
+      if (data) {
+        riskRow.innerHTML = `<div><span>最近风险测评</span><strong>${ui.escape(data.risk_label)} · ${ui.escape((data.created_at || '').slice(0, 10))}</strong></div>`;
+      } else {
+        riskRow.innerHTML = '<div><span>风险测评</span><strong>尚未测评 · <a href="risk.html" style="color:var(--wang-green-700)">去测评</a></strong></div>';
+      }
+    }).catch(() => {});
+  }
+
   /* ------------------------------ 收藏 ------------------------------ */
   api.get('/api/user/favorites').then((list) => {
     if (!list || !list.length) {

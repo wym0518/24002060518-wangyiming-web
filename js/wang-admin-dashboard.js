@@ -233,6 +233,21 @@
     drawBars('wangChartRisk', stats.riskDist);
     drawHorizontal('wangChartTop', stats.topProducts);
 
+    const assessData = (stats.assessmentDist && stats.assessmentDist.length)
+      ? stats.assessmentDist
+      : [{ name: '暂无测评', value: 0 }];
+    drawHorizontal('wangChartRiskAssess', assessData);
+    const assessCount = document.getElementById('wangAssessCount');
+    if (assessCount) {
+      assessCount.innerHTML = '<i></i>共 ' + ((stats.cards && stats.cards.assessmentCount) || 0) + ' 次';
+    }
+    const assessLegend = document.getElementById('wangLegendRiskAssess');
+    if (assessLegend) {
+      assessLegend.innerHTML = assessData.map((item, i) =>
+        `<span><i style="background:${COLORS[i % COLORS.length]}"></i>${ui.escape(item.name)} · ${item.value} 次</span>`
+      ).join('');
+    }
+
     drawHorizontal('wangChartIntent', stats.intentDist.length ? stats.intentDist : [{ name: '暂无咨询', value: 0 }]);
     const legend = document.getElementById('wangLegendIntent');
     if (legend) {

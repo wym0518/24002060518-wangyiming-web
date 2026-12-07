@@ -112,6 +112,16 @@
         <canvas class="wang-chart" id="wangChartTop" aria-label="热门产品关注度条形图"></canvas>
       </div>
     </section>
+    <section class="wang-card" style="grid-column:1 / -1">
+      <div class="wang-card__head">
+        <div><h2><i class="wang-icon icon-shield"></i>风险测评结果分布</h2><p>按 R1 / R2 / R3 统计测评结果，数据来源 wang_assessments 表</p></div>
+        <span class="wang-admin__mode" id="wangAssessCount"><i></i>共 0 次</span>
+      </div>
+      <div class="wang-card__body">
+        <canvas class="wang-chart" id="wangChartRiskAssess" style="height:190px" aria-label="风险测评结果分布图"></canvas>
+        <div class="wang-chart-legend" id="wangLegendRiskAssess"></div>
+      </div>
+    </section>
   </div>
 
   <section class="wang-card">

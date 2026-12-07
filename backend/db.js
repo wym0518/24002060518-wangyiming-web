@@ -242,6 +242,19 @@ function wangSeed() {
     [5, 9, -2],
     [6, 14, -1]
   ].forEach((row) => insertFavorite.run(row[0], row[1], wangDateOffset(row[2])));
+
+  const insertAssessment = wangDb.prepare(`
+    INSERT INTO wang_assessments (user_id, nickname, score, risk_level, risk_label, answers, top_product_id, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  [
+    [2, '王一鸣', 8, 1, 'R1 保守型', '[2,1,2,1,2]', 1, -5],
+    [3, '赵磊', 12, 2, 'R2 稳健型', '[2,2,3,2,3]', 4, -4],
+    [4, '孙宇', 17, 3, 'R3 进取型', '[4,3,4,3,3]', 6, -3],
+    [5, '李娜', 13, 2, 'R2 稳健型', '[3,2,3,3,2]', 5, -3],
+    [7, '周敏', 6, 1, 'R1 保守型', '[1,1,2,1,1]', 2, -2],
+    [8, '吴欣', 15, 3, 'R3 进取型', '[3,4,3,2,3]', 7, -1]
+  ].forEach((row) => insertAssessment.run(row[0], row[1], row[2], row[3], row[4], row[5], row[6], wangDateOffset(row[7])));
 }
 
 wangSeed();

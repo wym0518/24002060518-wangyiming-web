@@ -78,6 +78,20 @@ CREATE TABLE IF NOT EXISTS wang_messages (
   created_at TEXT    NOT NULL
 );
 
+-- 风险测评记录表（智能推荐的数据来源）
+CREATE TABLE IF NOT EXISTS wang_assessments (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id        INTEGER,
+  nickname       TEXT    NOT NULL DEFAULT '访客',
+  score          INTEGER NOT NULL,
+  risk_level     INTEGER NOT NULL,
+  risk_label     TEXT    NOT NULL,
+  answers        TEXT    NOT NULL DEFAULT '[]',
+  top_product_id INTEGER,
+  created_at     TEXT    NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES wang_users(id) ON DELETE CASCADE
+);
+
 -- 存贷款利率表
 CREATE TABLE IF NOT EXISTS wang_rates (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -126,3 +140,4 @@ CREATE INDEX IF NOT EXISTS idx_wang_products_category ON wang_products(category_
 CREATE INDEX IF NOT EXISTS idx_wang_products_status   ON wang_products(status);
 CREATE INDEX IF NOT EXISTS idx_wang_sessions_user     ON wang_sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_wang_favorites_user    ON wang_favorites(user_id);
+CREATE INDEX IF NOT EXISTS idx_wang_assessments_user  ON wang_assessments(user_id);
