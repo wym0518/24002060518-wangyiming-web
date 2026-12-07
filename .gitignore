@@ -26,3 +26,8 @@ _build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# IDE 临时分享包
+.trae-html-share-packages/
+_tmp_read.py
+_report_template.txt

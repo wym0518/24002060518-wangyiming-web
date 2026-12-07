@@ -1242,7 +1242,7 @@ table { border-collapse: collapse; width: 100%; }
 .wang-ai__grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
 
 .wang-ai__side { background: var(--wang-green-900); color: #fff; border-radius: var(--wang-radius); padding: 30px 28px; position: sticky; top: calc(var(--wang-header-h) + 20px); overflow: hidden; }
-.wang-ai__side::after { content: ""; position: absolute; right: -70px; bottom: -80px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(198, 164, 94, 0.22), transparent 70%); }
+.wang-ai__side::after { content: ""; position: absolute; right: 0; bottom: 0; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(198, 164, 94, 0.22), transparent 70%); }
 .wang-ai__side h2 { font-family: var(--wang-font-display); font-size: 25px; letter-spacing: 0.06em; line-height: 1.5; margin-bottom: 12px; position: relative; }
 .wang-ai__side > p { font-size: 12.5px; line-height: 1.9; color: rgba(255, 255, 255, 0.6); position: relative; }
 .wang-ai__features { margin-top: 24px; display: grid; gap: 14px; position: relative; }
@@ -1451,7 +1451,14 @@ table { border-collapse: collapse; width: 100%; }
 }
 
 @media (max-width: 1080px) {
-  .wang-nav__link { padding: 0 9px; font-size: 13.5px; }
+  .wang-logo__en { display: none; }
+  .wang-logo__mark { width: 38px; height: 38px; }
+  .wang-logo__cn { font-size: 18px; letter-spacing: 0.1em; }
+  .wang-nav__link { padding: 0 7px; font-size: 12.5px; }
+  .wang-nav__link::after { left: 7px; right: 7px; }
+  .wang-header__actions { gap: 8px; }
+  .wang-header__actions .wang-btn { height: 34px; padding: 0 14px; font-size: 12px; }
+  .wang-header__login { font-size: 12.5px; }
   .wang-ratecard { display: none; }
   .wang-hero { height: 560px; }
   .wang-hero__title { font-size: 42px; }
@@ -1474,6 +1481,7 @@ table { border-collapse: collapse; width: 100%; }
   .wang-auth__visual { display: none; }
   .wang-rural { grid-template-columns: 1fr; gap: 40px; }
   .wang-rural__media img { height: 380px; }
+  .wang-rural__badge { right: 10px; }
 }
 
 @media (max-width: 860px) {

@@ -50,14 +50,14 @@ CREATE TABLE wang_favorites (
   FOREIGN KEY (user_id)    REFERENCES wang_users(id)    ON DELETE CASCADE,
   FOREIGN KEY (product_id) REFERENCES wang_products(id) ON DELETE CASCADE
 );
-INSERT INTO "wang_favorites" VALUES(1,2,1,'2026-12-02 15:29:25');
-INSERT INTO "wang_favorites" VALUES(2,2,4,'2026-12-03 15:29:25');
-INSERT INTO "wang_favorites" VALUES(3,2,8,'2026-12-04 15:29:25');
-INSERT INTO "wang_favorites" VALUES(4,3,2,'2026-12-03 15:29:25');
-INSERT INTO "wang_favorites" VALUES(5,3,6,'2026-12-05 15:29:25');
-INSERT INTO "wang_favorites" VALUES(6,4,11,'2026-12-04 15:29:25');
-INSERT INTO "wang_favorites" VALUES(7,5,9,'2026-12-05 15:29:25');
-INSERT INTO "wang_favorites" VALUES(8,6,14,'2026-12-06 15:29:25');
+INSERT INTO "wang_favorites" VALUES(1,2,1,'2026-12-02 15:35:40');
+INSERT INTO "wang_favorites" VALUES(2,2,4,'2026-12-03 15:35:40');
+INSERT INTO "wang_favorites" VALUES(3,2,8,'2026-12-04 15:35:40');
+INSERT INTO "wang_favorites" VALUES(4,3,2,'2026-12-03 15:35:40');
+INSERT INTO "wang_favorites" VALUES(5,3,6,'2026-12-05 15:35:40');
+INSERT INTO "wang_favorites" VALUES(6,4,11,'2026-12-04 15:35:40');
+INSERT INTO "wang_favorites" VALUES(7,5,9,'2026-12-05 15:35:40');
+INSERT INTO "wang_favorites" VALUES(8,6,14,'2026-12-06 15:35:40');
 CREATE TABLE wang_messages (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id    INTEGER,
@@ -68,14 +68,14 @@ CREATE TABLE wang_messages (
   source     TEXT    NOT NULL DEFAULT 'local',
   created_at TEXT    NOT NULL
 );
-INSERT INTO "wang_messages" VALUES(1,2,'wangyiming','有哪些适合短期闲置资金的低风险理财？','可以关注现金管理类产品「农银安心·天天利」（R1，T+1 赎回）以及「农银稳健·90 天持有」（R2，90 天最短持有期）。前者流动性更好，后者收益空间相对更高。','产品推荐','local','-4.0');
-INSERT INTO "wang_messages" VALUES(2,3,'zhaolei','惠农 e 贷最高能贷多少？需要抵押吗？','「惠农 e 贷」最高额度 30 万元，属于纯信用贷款，无需抵押。可通过手机银行全流程线上申请，随借随还、按日计息。','贷款咨询','local','-3.0');
-INSERT INTO "wang_messages" VALUES(3,2,'wangyiming','现在一年期存款利率是多少？','根据最新挂牌利率，一年期整存整取年利率为 1.10%。具体执行利率以当地网点公示为准，可在「利率工具」页面查看完整利率表。','利率查询','local','-2.0');
-INSERT INTO "wang_messages" VALUES(4,5,'lina','信用卡消费后最晚什么时候还款？','金穗信用卡最长可享受 56 天免息期，具体还款日以账单日与账单显示为准。建议开通自动还款，避免因遗忘产生利息。','信用卡','local','-2.0');
-INSERT INTO "wang_messages" VALUES(5,6,'chenhao','网点周末营业吗？','多数综合网点周六营业、周日休息，具体营业时间可在「网点查询」页面按城市筛选查看，建议办理前电话确认。','网点服务','local','-1.0');
-INSERT INTO "wang_messages" VALUES(6,7,'zhoumin','乡村振兴主题理财投向哪些领域？','「农银同心·乡村振兴」重点投向高标准农田、农产品加工、乡村文旅等涉农领域，起购金额 1000 元，风险等级 R2，适合稳健型客户。','产品推荐','local','-1.0');
-INSERT INTO "wang_messages" VALUES(7,3,'zhaolei','如何开通手机银行？','您可携带本人有效身份证件与银行卡前往任一网点开通，也可在手机应用商店下载农行手机银行客户端后按提示自助注册。','业务指引','local','0.0');
-INSERT INTO "wang_messages" VALUES(8,5,'lina','推荐一款适合父母养老的稳健产品','建议优先考虑存款类与 R1—R2 风险的理财产品。例如「安心存·整存整取」本息有保障，「农银匠心·固收增强」以债券为底仓、波动相对可控。请结合长辈的风险承受能力与资金使用计划选择。','产品推荐','local','0.0');
+INSERT INTO "wang_messages" VALUES(1,2,'wangyiming','有哪些适合短期闲置资金的低风险理财？','可以关注现金管理类产品「农银安心·天天利」（R1，T+1 赎回）以及「农银稳健·90 天持有」（R2，90 天最短持有期）。前者流动性更好，后者收益空间相对更高。','产品推荐','local','2026-12-03 15:35:40');
+INSERT INTO "wang_messages" VALUES(2,3,'zhaolei','惠农 e 贷最高能贷多少？需要抵押吗？','「惠农 e 贷」最高额度 30 万元，属于纯信用贷款，无需抵押。可通过手机银行全流程线上申请，随借随还、按日计息。','贷款咨询','local','2026-12-04 15:35:40');
+INSERT INTO "wang_messages" VALUES(3,2,'wangyiming','现在一年期存款利率是多少？','根据最新挂牌利率，一年期整存整取年利率为 1.10%。具体执行利率以当地网点公示为准，可在「利率工具」页面查看完整利率表。','利率查询','local','2026-12-05 15:35:40');
+INSERT INTO "wang_messages" VALUES(4,5,'lina','信用卡消费后最晚什么时候还款？','金穗信用卡最长可享受 56 天免息期，具体还款日以账单日与账单显示为准。建议开通自动还款，避免因遗忘产生利息。','信用卡','local','2026-12-05 15:35:40');
+INSERT INTO "wang_messages" VALUES(5,6,'chenhao','网点周末营业吗？','多数综合网点周六营业、周日休息，具体营业时间可在「网点查询」页面按城市筛选查看，建议办理前电话确认。','网点服务','local','2026-12-06 15:35:40');
+INSERT INTO "wang_messages" VALUES(6,7,'zhoumin','乡村振兴主题理财投向哪些领域？','「农银同心·乡村振兴」重点投向高标准农田、农产品加工、乡村文旅等涉农领域，起购金额 1000 元，风险等级 R2，适合稳健型客户。','产品推荐','local','2026-12-06 15:35:40');
+INSERT INTO "wang_messages" VALUES(7,3,'zhaolei','如何开通手机银行？','您可携带本人有效身份证件与银行卡前往任一网点开通，也可在手机应用商店下载农行手机银行客户端后按提示自助注册。','业务指引','local','2026-12-07 15:35:40');
+INSERT INTO "wang_messages" VALUES(8,5,'lina','推荐一款适合父母养老的稳健产品','建议优先考虑存款类与 R1—R2 风险的理财产品。例如「安心存·整存整取」本息有保障，「农银匠心·固收增强」以债券为底仓、波动相对可控。请结合长辈的风险承受能力与资金使用计划选择。','产品推荐','local','2026-12-07 15:35:40');
 CREATE TABLE wang_news (
   id           INTEGER PRIMARY KEY AUTOINCREMENT,
   title        TEXT NOT NULL,
@@ -171,21 +171,21 @@ CREATE TABLE wang_users (
   created_at    TEXT    NOT NULL,
   last_login    TEXT
 );
-INSERT INTO "wang_users" VALUES(1,'admin','248ac705c8319cb117fee7c29f52ca52210d2bcba713f1384fe04dbd81030912d804b99854ba9453664a309868a47916ffd3aea38dba0778b95913e372968e69','531e80497e1c0aed3568f3b441d42b08','王一鸣','13800000001','admin@wangdemo.cn','admin',1,'2026-11-07 15:29:24','2026-11-07 15:29:24');
-INSERT INTO "wang_users" VALUES(2,'wangyiming','824d865e38b0884bd29813de6be9983acdb34cc954016cc3b3cacddca4fe88a5fecf763bbe2b65778091bf3d11c41c3f6950369dfa88450ee4b15693bb9d9d8c','5d022f873e78c426422a4f2132e5ce34','王一鸣','13800000002','wangyiming@wangdemo.cn','user',1,'2026-12-01 15:29:24','2026-12-01 15:29:24');
-INSERT INTO "wang_users" VALUES(3,'zhaolei','19e857867b1ff5f810d5bce3a5e587bff654db27a234ceff6cea350c6de3c2927508615f9da1ecf0a1b31fc4241fbb50bfe5cc2a5cfa41c1980ccd1bdf86f683','b54647494b7de4139b48c74536dac8d8','赵磊','13800000003','zhaolei@wangdemo.cn','user',1,'2026-12-02 15:29:24','2026-12-02 15:29:24');
-INSERT INTO "wang_users" VALUES(4,'sunyu','b6ac0cdb78d1613d3f0248325ee1e824b68662573380d9ab31867e054e852190e4d2409ab1c0b4412bc62ba9488df713968a1fa4f67b5222224e35bbb319eedf','dfa23ad2f3fb77dbbc782f2ad83507c6','孙宇','13800000004','sunyu@wangdemo.cn','user',1,'2026-12-03 15:29:24','2026-12-03 15:29:24');
-INSERT INTO "wang_users" VALUES(5,'lina','17f970d64898f2da91f27dab91099d0fa5229fcac5ffc00f89b34f249049d11cbf58ba466105f37ca3169f432c14d326babf9f08a4372a631c2d62567fd3ef43','052ec40691aa4a0bd8f50f34517dda9e','李娜','13800000005','lina@wangdemo.cn','user',1,'2026-12-04 15:29:24','2026-12-04 15:29:24');
-INSERT INTO "wang_users" VALUES(6,'chenhao','c877f1e93f22725b2ffecb7aa05080bdc1efa4fe7f01e608934952bced05dfad9edb5ee281fe38432e56f5f1f5867d8b53071defce46d3c14ab6eebb411306e0','dbfad14f00d0d0d7d489596e1bf689e3','陈浩','13800000006','chenhao@wangdemo.cn','user',0,'2026-12-05 15:29:24','2026-12-05 15:29:24');
-INSERT INTO "wang_users" VALUES(7,'zhoumin','4a3feba9b50ea2c3b55aaacd0ead19b3d7a6eb0ce4434fba6bc0ea605cccd50309ec5ed63dbb12836c9f4fee3aee0824301d1c12da62eb21b3fb352fadab4461','1f129c23672bed869082da4e56de1a0b','周敏','13800000007','zhoumin@wangdemo.cn','user',1,'2026-12-06 15:29:24','2026-12-06 15:29:24');
-INSERT INTO "wang_users" VALUES(8,'wuxin','b2d573badef210426917b8a6038e2a454bb06a123de5577d5758f1d1c0091f0f118778eb40574c5d7b98ae01e6262f9c3d8f9632a0998751af6ca3f3345d5513','887e70ed871371d07c7e70889169e26b','吴欣','13800000008','wuxin@wangdemo.cn','user',1,'2026-12-01 15:29:24','2026-12-01 15:29:24');
-INSERT INTO "wang_users" VALUES(9,'xujing','0568f77f42174f7c9ad847f791e1b16ccada8baef4cf1a371af04c96e9e3e2479d902b7f5204a028d06ce69b1a7b4409ab515d1642a6bcfc422fca89c9b92933','c1ce37dd60affdb87e993f7bd5aa0133','徐静','13800000009','xujing@wangdemo.cn','user',1,'2026-12-02 15:29:25','2026-12-02 15:29:25');
-INSERT INTO "wang_users" VALUES(10,'hanmei','f73a2b6d399be177f12237f46d35e4cb2620dbfb2a71b82ed81ff8b738e3d0873827d8484e93ba82474d110fd95e1975af0678c9a626cc76bf590dca4f5b3b36','0c5889230f2c921c5c2f698a6e6f9a32','韩梅','13800000010','hanmei@wangdemo.cn','user',1,'2026-12-02 15:29:25','2026-12-02 15:29:25');
-INSERT INTO "wang_users" VALUES(11,'guoqiang','225470c3139e83644d8894d25552c5b4fbcc460febd1b954c56158af6465e743401d655a309869a5008bd84385d740747898b3c8ab4ca7ebd83741a87a671d40','d181d1dfc516cc894acb0992c3d739c9','郭强','13800000011','guoqiang@wangdemo.cn','user',1,'2026-12-03 15:29:25','2026-12-03 15:29:25');
-INSERT INTO "wang_users" VALUES(12,'liuyang','b0bf486c5a26967e089b83928e18500407a02ae28d73de322f905e24fed3056e8cb052a2d60d745dd4b8db62aa55ad0d5643fceca0a545c42d49ae0867334847','f6aeaaa6c71e3ed84cc95e1096971759','刘洋','13800000012','liuyang@wangdemo.cn','user',1,'2026-12-04 15:29:25','2026-12-04 15:29:25');
-INSERT INTO "wang_users" VALUES(13,'songjia','51a396b8a613fd5c0100ff29a00b5908f0757567aabb1839a3ac18d54afa59d5c3bbbca78cbf3452863102ba09b291bb77b34b7d4b0bd1e14b7f53407c19d4bb','a0f30fd43da28f3cfef4403c1ca2c742','宋佳','13800000013','songjia@wangdemo.cn','user',1,'2026-12-04 15:29:25','2026-12-04 15:29:25');
-INSERT INTO "wang_users" VALUES(14,'tangrui','780b46e74211087d4df25f7bdd39ec0352d9aba42cd6a4a2e80de2ea255ce0eeefdd15ed8ec42f1b29438c72fef8f096716368a8143a6fa282b70d10e79aae41','3ccc8ac360ea2c8738f66ced2db0b3a4','唐睿','13800000014','tangrui@wangdemo.cn','user',1,'2026-12-06 15:29:25','2026-12-06 15:29:25');
-INSERT INTO "wang_users" VALUES(15,'fengyu','322f64e25fd4a7ca7a4b2d2f73c581a33d9d716a4450081c8afca94619e41bbdb20500edfc163a434bcc0b5f7a88debb39ab83c824bbd3a7403d3d838f464f1d','1669c35242a01f4789a417ffd5b94d48','冯宇','13800000015','fengyu@wangdemo.cn','user',1,'2026-12-07 15:29:25','2026-12-07 15:29:25');
+INSERT INTO "wang_users" VALUES(1,'admin','4ff7e26b88bada21999b8c17b14929d0c7bc96d745fd044c810ddcb1a7339e65ca1199d1f378dd8275bf7d41a92d6f17775570a4dad9e9f72661e565ab639fe9','169ccac4fc24456edd3ad8debc4012f1','王一鸣','13800000001','admin@wangdemo.cn','admin',1,'2026-11-07 15:35:39','2026-11-07 15:35:39');
+INSERT INTO "wang_users" VALUES(2,'wangyiming','b0e3658a257beefc4051940cf72bf03d687e5aaa4bfc8b63c0145f029a6b11f8572bc8fe257b765c2b1684d02367059ee556d28842e89ff999b6cda53ea25c36','a35085fe38d9cbdcd193827c37daece9','王一鸣','13800000002','wangyiming@wangdemo.cn','user',1,'2026-12-01 15:35:39','2026-12-01 15:35:39');
+INSERT INTO "wang_users" VALUES(3,'zhaolei','a069dafea2c03f77f087d7d0ab17438e715d39097a290ce319eef401dc27218caa857b75f05eb63b5359aec1e7ad36ad2c180a1efce60f7b097253af06c08bdf','6fd055eee57031e04ad93b73016a2560','赵磊','13800000003','zhaolei@wangdemo.cn','user',1,'2026-12-02 15:35:40','2026-12-02 15:35:40');
+INSERT INTO "wang_users" VALUES(4,'sunyu','e3cb2031a43a67e9a76ba22f2d57541ca7abb025b53f7628723c5ccec01b7000afe99d1338bedffa3ac3fcdbcc59adc08e3c8f6bf9b501b1f5aec6e5e04d40aa','662282643cc9127c45e80ed342fc9bb7','孙宇','13800000004','sunyu@wangdemo.cn','user',1,'2026-12-03 15:35:40','2026-12-03 15:35:40');
+INSERT INTO "wang_users" VALUES(5,'lina','d16ca38064bd088b212f22fe21f57171ad75cfda622cd1eedceac3977318b3f8a6a2600c745ebadd16be466347526f57b1c3c2891f42a3b2fcd2daaabdcaa391','80c382cd7808def8d082650c7d8fbcd8','李娜','13800000005','lina@wangdemo.cn','user',1,'2026-12-04 15:35:40','2026-12-04 15:35:40');
+INSERT INTO "wang_users" VALUES(6,'chenhao','f6357e19bc1db10471678bed5a732484aa4f224183be623a6ca0ab286f59598ace1f75a3a766172b039bc9d56ec7d2b13d6ce932bed5799520c2369c5f9eca21','92b81ff303ca8b21082e7a85e60245f0','陈浩','13800000006','chenhao@wangdemo.cn','user',0,'2026-12-05 15:35:40','2026-12-05 15:35:40');
+INSERT INTO "wang_users" VALUES(7,'zhoumin','8a99be110b4c035303a50f6c8dad41a24a9d87192949c11968976e2f3bf675f0eea9d995eea8d2cc253f600b2badef13accaec80e6250481141a33076924461b','66659609cc0f9097ffad8eb4a72ba019','周敏','13800000007','zhoumin@wangdemo.cn','user',1,'2026-12-06 15:35:40','2026-12-06 15:35:40');
+INSERT INTO "wang_users" VALUES(8,'wuxin','bf15e09e8de9b48272e5c47c373c5823fec13a820e1e7f49af5ff4648638761d754f7137352cfade98c8a1f722494033cae046b672b286d8a012c7e1cd9f6237','ea81ecf5cc2a68e31746b45d79b2a35d','吴欣','13800000008','wuxin@wangdemo.cn','user',1,'2026-12-01 15:35:40','2026-12-01 15:35:40');
+INSERT INTO "wang_users" VALUES(9,'xujing','0af15ec7335460eb35711f723144d633547ea0b398e06db8801a3197805dbc2519fd9ec92fd1c11e46ed3207bdf88520082a17538f14593daaf8c4a1cd4f4bb5','2868a76a36f536cec736091158449904','徐静','13800000009','xujing@wangdemo.cn','user',1,'2026-12-02 15:35:40','2026-12-02 15:35:40');
+INSERT INTO "wang_users" VALUES(10,'hanmei','24397504039a379186d4242e468ba40e9847763d8d7684351be40dc5e85acda2777e62af2120ca10762c767eb1d886897fb0b53fb472d9b2831208f698b9cb8d','246e0ecf51741397b82ccc614715cb32','韩梅','13800000010','hanmei@wangdemo.cn','user',1,'2026-12-02 15:35:40','2026-12-02 15:35:40');
+INSERT INTO "wang_users" VALUES(11,'guoqiang','e4ad3fa752e7aa9befff43245468c0fbfa845738e2025d4faec85cd7ceb9dc75a6d4d9884d33d790ec686e3c07188365423bafc6fcb5736d63db39daf2855900','f6943e7ca714871f7982699d449962d6','郭强','13800000011','guoqiang@wangdemo.cn','user',1,'2026-12-03 15:35:40','2026-12-03 15:35:40');
+INSERT INTO "wang_users" VALUES(12,'liuyang','f87f71e0486bcd46019f3e62d7b8e2cb129e77077978e27e69948f86103a9165b28db9a947e53e69c2e426e42b501516bafb214835659db1ea4f397ae5b67320','351fc4092f7b47fb46b488ab11cc8645','刘洋','13800000012','liuyang@wangdemo.cn','user',1,'2026-12-04 15:35:40','2026-12-04 15:35:40');
+INSERT INTO "wang_users" VALUES(13,'songjia','0ee5a0151ddf2822190f545ea3a53600918134e694d5a2b2ea74c58ef66eef91a6d4e5c0e6e4587c6590aabc1d28ab64c297d3583303b7392da6dd237cf78f8a','94cd7d21ce60d1667060f88dc0fe972c','宋佳','13800000013','songjia@wangdemo.cn','user',1,'2026-12-04 15:35:40','2026-12-04 15:35:40');
+INSERT INTO "wang_users" VALUES(14,'tangrui','a57cd946705f95740124f2a26fd46515b05939db44de5125667feb49ab9905e5f3d6561d1f37444e53681abcdbc3b38d7778b5a78bd154e788fa0104e403bf7f','a8fb199a6499c5d6a1b30132a73314a1','唐睿','13800000014','tangrui@wangdemo.cn','user',1,'2026-12-06 15:35:40','2026-12-06 15:35:40');
+INSERT INTO "wang_users" VALUES(15,'fengyu','4a181e38f194f05be0cea70fa43952b46112bd34cab58b52cf45a4e42438661006fc6372f0033a5c2b6eed492c432148938a46f080413bd633c5aa46e5deee01','4791b1375129e9008cfcd5d77f839966','冯宇','13800000015','fengyu@wangdemo.cn','user',1,'2026-12-07 15:35:40','2026-12-07 15:35:40');
 CREATE INDEX idx_wang_products_category ON wang_products(category_id);
 CREATE INDEX idx_wang_products_status   ON wang_products(status);
 CREATE INDEX idx_wang_sessions_user     ON wang_sessions(user_id);

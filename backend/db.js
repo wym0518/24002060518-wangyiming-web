@@ -228,7 +228,11 @@ function wangSeed() {
     [3, 'zhaolei', '如何开通手机银行？', '您可携带本人有效身份证件与银行卡前往任一网点开通，也可在手机应用商店下载农行手机银行客户端后按提示自助注册。', '业务指引', 'local', 0],
     [5, 'lina', '推荐一款适合父母养老的稳健产品', '建议优先考虑存款类与 R1—R2 风险的理财产品。例如「安心存·整存整取」本息有保障，「农银匠心·固收增强」以债券为底仓、波动相对可控。请结合长辈的风险承受能力与资金使用计划选择。', '产品推荐', 'local', 0]
   ];
-  messages.forEach((m) => insertMessage.run(...m));
+  messages.forEach((m) => {
+    const row = m.slice();
+    row[6] = wangDateOffset(row[6]);
+    insertMessage.run(...row);
+  });
 
   const insertFavorite = wangDb.prepare('INSERT OR IGNORE INTO wang_favorites (user_id, product_id, created_at) VALUES (?, ?, ?)');
   [
