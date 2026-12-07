@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 姓名：王一鸣  学号：24002060518  时间：2026-12-05 -->
+<title>产品管理 - 农行后台管理（课程演示）</title>
+<meta name="description" content="中国农业银行主题网站后台管理系统：仪表盘、产品、分类、用户与咨询记录管理。">
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+<link rel="stylesheet" href="../css/wangicon.css">
+<link rel="stylesheet" href="../css/wangyiming.css">
+<link rel="stylesheet" href="../css/wangadmin.css">
+</head>
+<body class="wang-admin-body">
+<div class="wang-admin">
+  <aside class="wang-admin__side">
+    <div class="wang-admin__brand">
+      <a class="wang-logo" href="../index.html" style="gap:10px">
+        <span class="wang-logo__mark"><svg viewBox="0 0 48 48" role="img" aria-label="站标">
+  <circle cx="24" cy="24" r="23" fill="#0B3A2A"/>
+  <circle cx="24" cy="24" r="19.5" fill="none" stroke="#C6A45E" stroke-opacity="0.55" stroke-width="0.8"/>
+  <path d="M24 8.5c6.6 4.2 10.4 9.2 10.4 14.8 0 7.6-4.8 12.6-10.4 14.9-5.6-2.3-10.4-7.3-10.4-14.9C13.6 17.7 17.4 12.7 24 8.5z" fill="#C6A45E"/>
+  <path d="M24 12.6v23.4M24 21.2l6.2-4.4M24 26.5l-6.2-4.4M24 31l5.2-3.7" stroke="#0B3A2A" stroke-width="1.7" stroke-linecap="round"/>
+</svg></span>
+        <span class="wang-logo__text">
+          <span class="wang-logo__cn">中国农业银行</span>
+          <span class="wang-logo__en">Admin Console</span>
+        </span>
+      </a>
+      <span class="wang-admin__badge">后台管理系统</span>
+    </div>
+    <nav class="wang-admin__nav" aria-label="后台导航">
+      <a class="" href="index.html"><i class="wang-icon icon-chart"></i>仪表盘</a>
+        <a class="is-active" href="products.html"><i class="wang-icon icon-vault"></i>产品管理</a>
+        <a class="" href="categories.html"><i class="wang-icon icon-menu"></i>分类管理</a>
+        <a class="" href="users.html"><i class="wang-icon icon-user"></i>用户管理</a>
+        <a class="" href="messages.html"><i class="wang-icon icon-message"></i>咨询记录</a>
+    </nav>
+    <div class="wang-admin__side-foot">
+      <a href="../index.html"><i class="wang-icon icon-arrow-right" style="transform:rotate(180deg)"></i>返回网站首页</a>
+      <a href="#" id="wangAdminLogout"><i class="wang-icon icon-close"></i>退出登录</a>
+    </div>
+  </aside>
+  <div class="wang-admin__main">
+    <header class="wang-admin__top">
+      <div class="wang-admin__crumb"><span>后台管理</span><i class="wang-icon icon-chevron-right"></i><strong>产品管理</strong></div>
+      <div class="wang-admin__topright">
+        <span class="wang-admin__mode" id="wangAdminMode"><i></i>接口正常</span>
+        <div class="wang-admin__who"><i id="wangAdminAvatar">管</i><span id="wangAdminName">管理员</span></div>
+        <button type="button" class="wang-admin__logout" id="wangAdminLogoutTop">退出</button>
+      </div>
+    </header>
+    <main class="wang-admin__content">
+      <div class="wang-admin__pagehead">
+    <div><h1>产品管理</h1><p>维护前台列表与详情页的核心数据，支持搜索、分类筛选、分页、新增、编辑与删除。</p></div>
+    <button type="button" class="wang-btn wang-btn--primary wang-btn--sm" id="wangProductAdd"><i class="wang-icon icon-check"></i>新增产品</button>
+  </div>
+  <section class="wang-card">
+    <div class="wang-card__head" style="padding-bottom:16px">
+      <div class="wang-admin__toolbar" style="margin:0">
+        <div class="wang-admin__tools">
+          <label class="wang-searchbox"><i class="wang-icon icon-search"></i><input class="wang-input" type="search" id="wangProductKw" placeholder="搜索产品名称 / 编号"></label>
+          <select class="wang-select" id="wangProductCat" aria-label="按分类筛选"><option value="">全部分类</option></select>
+          <select class="wang-select" id="wangProductStatus" aria-label="按状态筛选"><option value="">全部状态</option><option value="1">在售</option><option value="0">已下架</option></select>
+        </div>
+      </div>
+      <span class="wang-admin__count">共 <strong id="wangProductTotal">0</strong> 条</span>
+    </div>
+    <div class="wang-table-wrap">
+      <table class="wang-table">
+        <thead><tr><th style="width:64px">图片</th><th>产品名称 / 编号</th><th>分类</th><th>业绩基准</th><th>期限</th><th>起购</th><th>风险</th><th>状态</th><th style="width:110px">操作</th></tr></thead>
+        <tbody id="wangProductBody"></tbody>
+      </table>
+    </div>
+    <div class="wang-admin__pager" id="wangProductPager"></div>
+  </section>
+
+  <div class="wang-admin-modal" id="wangProductModal">
+    <div class="wang-admin-modal__mask" data-close></div>
+    <div class="wang-admin-modal__box">
+      <div class="wang-admin-modal__head">
+        <div><h3 id="wangProductModalTitle">新增产品</h3><p>字段将同步保存至 SQLite 数据库</p></div>
+        <button type="button" class="wang-admin-modal__close" data-close aria-label="关闭"><i class="wang-icon icon-close"></i></button>
+      </div>
+      <form id="wangProductForm" novalidate>
+        <div class="wang-admin-modal__body">
+          <div class="wang-formgrid wang-formgrid--3">
+            <div class="wang-field"><label class="wang-field__label" for="pName">产品名称 *</label><input class="wang-input" id="pName" maxlength="40" placeholder="如：农银稳健·90 天持有"></div>
+            <div class="wang-field"><label class="wang-field__label" for="pCode">产品编号 *</label><input class="wang-input" id="pCode" maxlength="30" placeholder="如：ABC-WM-2006"></div>
+            <div class="wang-field"><label class="wang-field__label" for="pCategory">所属分类 *</label><select class="wang-select" id="pCategory"></select></div>
+            <div class="wang-field wang-field--span2"><label class="wang-field__label" for="pSubtitle">副标题</label><input class="wang-input" id="pSubtitle" maxlength="50" placeholder="一句话卖点"></div>
+            <div class="wang-field"><label class="wang-field__label" for="pImage">产品图片</label><select class="wang-select" id="pImage"></select></div>
+            <div class="wang-field"><label class="wang-field__label" for="pBenchmark">业绩比较基准</label><input class="wang-input" id="pBenchmark" placeholder="如 2.85%"></div>
+            <div class="wang-field"><label class="wang-field__label" for="pTerm">期限（天，0=灵活）</label><input class="wang-input" id="pTerm" type="number" min="0" step="1" value="90"></div>
+            <div class="wang-field"><label class="wang-field__label" for="pMin">起购金额（元）</label><input class="wang-input" id="pMin" type="number" min="0" step="100" value="1000"></div>
+            <div class="wang-field"><label class="wang-field__label" for="pRisk">风险等级</label><select class="wang-select" id="pRisk"><option value="1">R1 低风险</option><option value="2">R2 中低风险</option><option value="3">R3 中风险</option><option value="4">R4 中高风险</option><option value="5">R5 高风险</option></select></div>
+            <div class="wang-field"><label class="wang-field__label" for="pRate">参考年化（%）</label><input class="wang-input" id="pRate" type="number" min="0" step="0.01" value="2.50"></div>
+            <div class="wang-field"><label class="wang-field__label" for="pSales">关注人数</label><input class="wang-input" id="pSales" type="number" min="0" step="1" value="0"></div>
+            <div class="wang-field"><label class="wang-field__label" for="pStatus">状态</label><select class="wang-select" id="pStatus"><option value="1">在售</option><option value="0">下架</option></select></div>
+            <div class="wang-field"><label class="wang-field__label" for="pFeatured">是否精选</label><select class="wang-select" id="pFeatured"><option value="0">否</option><option value="1">是</option></select></div>
+            <div class="wang-field wang-field--span3"><label class="wang-field__label" for="pTags">标签（英文逗号分隔）</label><input class="wang-input" id="pTags" placeholder="如：稳健,短持有期"></div>
+            <div class="wang-field wang-field--span3"><label class="wang-field__label" for="pSummary">产品摘要 *</label><input class="wang-input" id="pSummary" maxlength="120" placeholder="列表与详情页展示的简介"></div>
+            <div class="wang-field wang-field--span3"><label class="wang-field__label" for="pDescription">产品详情</label><textarea class="wang-input" id="pDescription" placeholder="详情页“产品简介”内容"></textarea></div>
+            <div class="wang-field wang-field--span3"><label class="wang-field__label" for="pFeatures">产品特色（每行一条）</label><textarea class="wang-input" id="pFeatures" placeholder="如：&#10;R2 中低风险&#10;90 天最短持有期"></textarea></div>
+          </div>
+        </div>
+        <div class="wang-admin-modal__foot">
+          <button type="button" class="wang-btn wang-btn--sm wang-btn--ghost" data-close>取消</button>
+          <button type="submit" class="wang-btn wang-btn--sm wang-btn--primary" id="wangProductSubmit">保存产品</button>
+        </div>
+      </form>
+    </div>
+  </div>
+    </main>
+  </div>
+</div>
+<script src="../js/wang-common.js"></script>
+<script src="../js/wang-admin-common.js"></script>
+<script src="../js/wang-admin-products.js"></script>
+</body>
+</html>

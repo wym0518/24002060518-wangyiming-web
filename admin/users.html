@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 姓名：王一鸣  学号：24002060518  时间：2026-12-05 -->
+<title>用户管理 - 农行后台管理（课程演示）</title>
+<meta name="description" content="中国农业银行主题网站后台管理系统：仪表盘、产品、分类、用户与咨询记录管理。">
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+<link rel="stylesheet" href="../css/wangicon.css">
+<link rel="stylesheet" href="../css/wangyiming.css">
+<link rel="stylesheet" href="../css/wangadmin.css">
+</head>
+<body class="wang-admin-body">
+<div class="wang-admin">
+  <aside class="wang-admin__side">
+    <div class="wang-admin__brand">
+      <a class="wang-logo" href="../index.html" style="gap:10px">
+        <span class="wang-logo__mark"><svg viewBox="0 0 48 48" role="img" aria-label="站标">
+  <circle cx="24" cy="24" r="23" fill="#0B3A2A"/>
+  <circle cx="24" cy="24" r="19.5" fill="none" stroke="#C6A45E" stroke-opacity="0.55" stroke-width="0.8"/>
+  <path d="M24 8.5c6.6 4.2 10.4 9.2 10.4 14.8 0 7.6-4.8 12.6-10.4 14.9-5.6-2.3-10.4-7.3-10.4-14.9C13.6 17.7 17.4 12.7 24 8.5z" fill="#C6A45E"/>
+  <path d="M24 12.6v23.4M24 21.2l6.2-4.4M24 26.5l-6.2-4.4M24 31l5.2-3.7" stroke="#0B3A2A" stroke-width="1.7" stroke-linecap="round"/>
+</svg></span>
+        <span class="wang-logo__text">
+          <span class="wang-logo__cn">中国农业银行</span>
+          <span class="wang-logo__en">Admin Console</span>
+        </span>
+      </a>
+      <span class="wang-admin__badge">后台管理系统</span>
+    </div>
+    <nav class="wang-admin__nav" aria-label="后台导航">
+      <a class="" href="index.html"><i class="wang-icon icon-chart"></i>仪表盘</a>
+        <a class="" href="products.html"><i class="wang-icon icon-vault"></i>产品管理</a>
+        <a class="" href="categories.html"><i class="wang-icon icon-menu"></i>分类管理</a>
+        <a class="is-active" href="users.html"><i class="wang-icon icon-user"></i>用户管理</a>
+        <a class="" href="messages.html"><i class="wang-icon icon-message"></i>咨询记录</a>
+    </nav>
+    <div class="wang-admin__side-foot">
+      <a href="../index.html"><i class="wang-icon icon-arrow-right" style="transform:rotate(180deg)"></i>返回网站首页</a>
+      <a href="#" id="wangAdminLogout"><i class="wang-icon icon-close"></i>退出登录</a>
+    </div>
+  </aside>
+  <div class="wang-admin__main">
+    <header class="wang-admin__top">
+      <div class="wang-admin__crumb"><span>后台管理</span><i class="wang-icon icon-chevron-right"></i><strong>用户管理</strong></div>
+      <div class="wang-admin__topright">
+        <span class="wang-admin__mode" id="wangAdminMode"><i></i>接口正常</span>
+        <div class="wang-admin__who"><i id="wangAdminAvatar">管</i><span id="wangAdminName">管理员</span></div>
+        <button type="button" class="wang-admin__logout" id="wangAdminLogoutTop">退出</button>
+      </div>
+    </header>
+    <main class="wang-admin__content">
+      <div class="wang-admin__pagehead">
+    <div><h1>用户管理</h1><p>管理注册客户资料、账号状态与角色权限。禁用账号会立即使其登录态失效。</p></div>
+  </div>
+  <section class="wang-card">
+    <div class="wang-card__head" style="padding-bottom:16px">
+      <div class="wang-admin__tools">
+        <label class="wang-searchbox"><i class="wang-icon icon-search"></i><input class="wang-input" type="search" id="wangUserKw" placeholder="搜索用户名 / 姓名 / 手机号"></label>
+      </div>
+      <span class="wang-admin__count">共 <strong id="wangUserTotal">0</strong> 位用户</span>
+    </div>
+    <div class="wang-table-wrap">
+      <table class="wang-table">
+        <thead><tr><th style="width:60px">ID</th><th>用户名</th><th>姓名</th><th>手机号</th><th>邮箱</th><th>角色</th><th>状态</th><th>注册时间</th><th style="width:110px">操作</th></tr></thead>
+        <tbody id="wangUserBody"></tbody>
+      </table>
+    </div>
+    <div class="wang-admin__pager" id="wangUserPager"></div>
+  </section>
+
+  <div class="wang-admin-modal" id="wangUserModal">
+    <div class="wang-admin-modal__mask" data-close></div>
+    <div class="wang-admin-modal__box" style="max-width:560px">
+      <div class="wang-admin-modal__head">
+        <div><h3>编辑用户</h3><p>修改资料、角色与账号状态</p></div>
+        <button type="button" class="wang-admin-modal__close" data-close aria-label="关闭"><i class="wang-icon icon-close"></i></button>
+      </div>
+      <form id="wangUserForm" novalidate>
+        <div class="wang-admin-modal__body">
+          <div class="wang-formgrid">
+            <div class="wang-field"><label class="wang-field__label" for="uRealName">姓名</label><input class="wang-input" id="uRealName" maxlength="20"></div>
+            <div class="wang-field"><label class="wang-field__label" for="uPhone">手机号</label><input class="wang-input" id="uPhone" maxlength="11"></div>
+            <div class="wang-field wang-field--span2"><label class="wang-field__label" for="uEmail">邮箱</label><input class="wang-input" id="uEmail" maxlength="60"></div>
+            <div class="wang-field"><label class="wang-field__label" for="uRole">角色</label><select class="wang-select" id="uRole"><option value="user">普通用户</option><option value="admin">管理员</option></select></div>
+            <div class="wang-field"><label class="wang-field__label" for="uStatus">状态</label><select class="wang-select" id="uStatus"><option value="1">正常</option><option value="0">禁用</option></select></div>
+          </div>
+        </div>
+        <div class="wang-admin-modal__foot">
+          <button type="button" class="wang-btn wang-btn--sm wang-btn--ghost" data-close>取消</button>
+          <button type="submit" class="wang-btn wang-btn--sm wang-btn--primary">保存修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+    </main>
+  </div>
+</div>
+<script src="../js/wang-common.js"></script>
+<script src="../js/wang-admin-common.js"></script>
+<script src="../js/wang-admin-users.js"></script>
+</body>
+</html>

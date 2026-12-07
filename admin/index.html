@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 姓名：王一鸣  学号：24002060518  时间：2026-12-05 -->
+<title>仪表盘 - 农行后台管理（课程演示）</title>
+<meta name="description" content="中国农业银行主题网站后台管理系统：仪表盘、产品、分类、用户与咨询记录管理。">
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+<link rel="stylesheet" href="../css/wangicon.css">
+<link rel="stylesheet" href="../css/wangyiming.css">
+<link rel="stylesheet" href="../css/wangadmin.css">
+</head>
+<body class="wang-admin-body">
+<div class="wang-admin">
+  <aside class="wang-admin__side">
+    <div class="wang-admin__brand">
+      <a class="wang-logo" href="../index.html" style="gap:10px">
+        <span class="wang-logo__mark"><svg viewBox="0 0 48 48" role="img" aria-label="站标">
+  <circle cx="24" cy="24" r="23" fill="#0B3A2A"/>
+  <circle cx="24" cy="24" r="19.5" fill="none" stroke="#C6A45E" stroke-opacity="0.55" stroke-width="0.8"/>
+  <path d="M24 8.5c6.6 4.2 10.4 9.2 10.4 14.8 0 7.6-4.8 12.6-10.4 14.9-5.6-2.3-10.4-7.3-10.4-14.9C13.6 17.7 17.4 12.7 24 8.5z" fill="#C6A45E"/>
+  <path d="M24 12.6v23.4M24 21.2l6.2-4.4M24 26.5l-6.2-4.4M24 31l5.2-3.7" stroke="#0B3A2A" stroke-width="1.7" stroke-linecap="round"/>
+</svg></span>
+        <span class="wang-logo__text">
+          <span class="wang-logo__cn">中国农业银行</span>
+          <span class="wang-logo__en">Admin Console</span>
+        </span>
+      </a>
+      <span class="wang-admin__badge">后台管理系统</span>
+    </div>
+    <nav class="wang-admin__nav" aria-label="后台导航">
+      <a class="is-active" href="index.html"><i class="wang-icon icon-chart"></i>仪表盘</a>
+        <a class="" href="products.html"><i class="wang-icon icon-vault"></i>产品管理</a>
+        <a class="" href="categories.html"><i class="wang-icon icon-menu"></i>分类管理</a>
+        <a class="" href="users.html"><i class="wang-icon icon-user"></i>用户管理</a>
+        <a class="" href="messages.html"><i class="wang-icon icon-message"></i>咨询记录</a>
+    </nav>
+    <div class="wang-admin__side-foot">
+      <a href="../index.html"><i class="wang-icon icon-arrow-right" style="transform:rotate(180deg)"></i>返回网站首页</a>
+      <a href="#" id="wangAdminLogout"><i class="wang-icon icon-close"></i>退出登录</a>
+    </div>
+  </aside>
+  <div class="wang-admin__main">
+    <header class="wang-admin__top">
+      <div class="wang-admin__crumb"><span>后台管理</span><i class="wang-icon icon-chevron-right"></i><strong>仪表盘</strong></div>
+      <div class="wang-admin__topright">
+        <span class="wang-admin__mode" id="wangAdminMode"><i></i>接口正常</span>
+        <div class="wang-admin__who"><i id="wangAdminAvatar">管</i><span id="wangAdminName">管理员</span></div>
+        <button type="button" class="wang-admin__logout" id="wangAdminLogoutTop">退出</button>
+      </div>
+    </header>
+    <main class="wang-admin__content">
+      <div class="wang-admin__pagehead">
+    <div>
+      <h1>运营仪表盘</h1>
+      <p>统计数据来自 <code>/api/admin/stats/overview</code>，由 SQLite 数据库实时聚合，刷新页面即更新。</p>
+    </div>
+    <a class="wang-btn wang-btn--ghost wang-btn--sm" href="../index.html" target="_blank">查看前台站点 <i class="wang-icon icon-arrow-right"></i></a>
+  </div>
+
+  <div class="wang-admin__cards">
+    <div class="wang-kpi">
+      <span class="wang-kpi__icon"><i class="wang-icon icon-vault"></i></span>
+      <span>在售金融产品</span>
+      <strong id="wangKpiProducts">--</strong>
+      <small>覆盖 <em id="wangKpiCategories">--</em> 个产品分类</small>
+    </div>
+    <div class="wang-kpi">
+      <span class="wang-kpi__icon"><i class="wang-icon icon-user"></i></span>
+      <span>注册个人客户</span>
+      <strong id="wangKpiUsers">--</strong>
+      <small>含演示账号与后台管理员</small>
+    </div>
+    <div class="wang-kpi">
+      <span class="wang-kpi__icon"><i class="wang-icon icon-message"></i></span>
+      <span>智能客服咨询</span>
+      <strong id="wangKpiMessages">--</strong>
+      <small>记录真实提问与回答内容</small>
+    </div>
+    <div class="wang-kpi">
+      <span class="wang-kpi__icon"><i class="wang-icon icon-star"></i></span>
+      <span>产品收藏总量</span>
+      <strong id="wangKpiFavorites">--</strong>
+      <small>来自登录用户的真实收藏行为</small>
+    </div>
+  </div>
+
+  <div class="wang-admin__charts">
+    <section class="wang-card">
+      <div class="wang-card__head"><div><h2><i class="wang-icon icon-chart"></i>分类产品分布</h2><p>各分类在售产品数量（环形图）</p></div></div>
+      <div class="wang-card__body">
+        <canvas class="wang-chart" id="wangChartCategory" aria-label="分类产品分布环形图"></canvas>
+        <div class="wang-chart-legend" id="wangLegendCategory"></div>
+      </div>
+    </section>
+    <section class="wang-card">
+      <div class="wang-card__head"><div><h2><i class="wang-icon icon-calendar"></i>近 7 日注册趋势</h2><p>每日新增个人客户数量（折线图）</p></div></div>
+      <div class="wang-card__body">
+        <canvas class="wang-chart" id="wangChartTrend" aria-label="近7日注册趋势折线图"></canvas>
+      </div>
+    </section>
+    <section class="wang-card">
+      <div class="wang-card__head"><div><h2><i class="wang-icon icon-shield"></i>产品风险等级分布</h2><p>R1-R3 风险等级产品数量（柱状图）</p></div></div>
+      <div class="wang-card__body">
+        <canvas class="wang-chart" id="wangChartRisk" aria-label="风险等级分布柱状图"></canvas>
+      </div>
+    </section>
+    <section class="wang-card">
+      <div class="wang-card__head"><div><h2><i class="wang-icon icon-star"></i>热门产品关注度</h2><p>关注人数 Top 5（横向条形图）</p></div></div>
+      <div class="wang-card__body">
+        <canvas class="wang-chart" id="wangChartTop" aria-label="热门产品关注度条形图"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <section class="wang-card">
+    <div class="wang-card__head">
+      <div><h2><i class="wang-icon icon-message"></i>智能客服意图分布</h2><p>按咨询意图统计，数据来源 wang_messages 表</p></div>
+      <span class="wang-admin__mode" id="wangAdminLlmMode"><i></i>读取中</span>
+    </div>
+    <div class="wang-card__body">
+      <canvas class="wang-chart" id="wangChartIntent" style="height:190px" aria-label="咨询意图分布图"></canvas>
+      <div class="wang-chart-legend" id="wangLegendIntent"></div>
+    </div>
+  </section>
+    </main>
+  </div>
+</div>
+<script src="../js/wang-common.js"></script>
+<script src="../js/wang-admin-common.js"></script>
+<script src="../js/wang-admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 姓名：王一鸣  学号：24002060518  时间：2026-12-05 -->
+<title>管理员登录 - 农行后台管理（课程演示）</title>
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+<link rel="stylesheet" href="../css/wangicon.css">
+<link rel="stylesheet" href="../css/wangyiming.css">
+<link rel="stylesheet" href="../css/wangadmin.css">
+</head>
+<body>
+<main class="wang-admin-login">
+  <section class="wang-admin-login__visual">
+    <img src="../images/hero-city.jpg" alt="现代金融商务建筑">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="width:44px;height:44px;display:inline-block">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#0E5340"/><path d="M24 8.5c6.6 4.2 10.4 9.2 10.4 14.8 0 7.6-4.8 12.6-10.4 14.9-5.6-2.3-10.4-7.3-10.4-14.9C13.6 17.7 17.4 12.7 24 8.5z" fill="#C6A45E"/><path d="M24 12.6v23.4M24 21.2l6.2-4.4M24 26.5l-6.2-4.4" stroke="#0B3A2A" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </span>
+      <div><div style="font-family:var(--wang-font-display);font-size:18px;letter-spacing:.14em">中国农业银行</div><div style="font-size:8px;letter-spacing:.14em;color:rgba(255,255,255,.4)">ADMIN CONSOLE</div></div>
+    </div>
+    <div>
+      <p class="wang-hero__eyebrow">ADMINISTRATION</p>
+      <h1 class="wang-admin-login__title">让每一份数据<br><em>清晰可见</em></h1>
+      <p class="wang-admin-login__desc">后台包含仪表盘、产品、分类、用户与智能客服咨询记录管理，所有图表与列表均由 SQLite 数据库实时驱动。</p>
+    </div>
+    <p style="font-size:11px;color:rgba(255,255,255,.3)">© 2026 王一鸣 · 24002060518 · 课程演示系统</p>
+  </section>
+  <section class="wang-admin-login__panel">
+    <div class="wang-admin-login__form">
+      <h1>管理员登录</h1>
+      <p>请使用管理员账号进入后台管理系统</p>
+      <form id="wangAdminLoginForm" novalidate>
+        <div class="wang-field" data-field="username">
+          <label class="wang-field__label" for="wangAdminUser">管理员账号</label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-user"></i>
+            <input class="wang-input" type="text" id="wangAdminUser" autocomplete="username" placeholder="请输入管理员账号">
+          </div>
+          <p class="wang-field__error">请输入管理员账号</p>
+        </div>
+        <div class="wang-field" data-field="password">
+          <label class="wang-field__label" for="wangAdminPass">登录密码</label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-shield"></i>
+            <input class="wang-input has-toggle" type="password" id="wangAdminPass" autocomplete="current-password" placeholder="请输入登录密码">
+            <button type="button" class="wang-field__toggle" data-toggle="wangAdminPass" aria-label="显示或隐藏密码"><i class="wang-icon icon-eye"></i></button>
+          </div>
+          <p class="wang-field__error">请输入登录密码</p>
+        </div>
+        <div class="wang-field" data-field="captcha">
+          <label class="wang-field__label" for="wangAdminCaptcha">图形验证码</label>
+          <div class="wang-captcha">
+            <input class="wang-input" type="text" id="wangAdminCaptcha" maxlength="3" placeholder="请输入计算结果" autocomplete="off">
+            <button type="button" class="wang-captcha__img" id="wangAdminCaptchaImg" aria-label="点击刷新验证码">加载中</button>
+          </div>
+          <p class="wang-field__error">验证码错误</p>
+        </div>
+        <button type="submit" class="wang-btn wang-btn--primary wang-btn--block" id="wangAdminSubmit">进入后台</button>
+      </form>
+      <div class="wang-admin-login__demo">演示管理员：<strong>admin</strong> / <strong>Admin@123456</strong><br>未登录访问后台管理接口将返回 401，前端自动跳转本页。</div>
+      <p style="text-align:center;font-size:12px;color:var(--wang-muted);margin-top:18px"><a href="../index.html" style="color:var(--wang-green-700)">← 返回网站首页</a></p>
+    </div>
+  </section>
+</main>
+<script src="../js/wang-common.js"></script>
+<script src="../js/wang-admin-login.js"></script>
+</body>
+</html>
