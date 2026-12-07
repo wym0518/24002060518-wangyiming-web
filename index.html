@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 姓名：王一鸣  学号：24002060518  时间：2026-11-26 -->
+<title>首页 - 中国农业银行（课程演示）</title>
+<meta name="description" content="中国农业银行课程演示网站首页：乡村振兴、精选理财、存贷款利率、网点与智能客服服务。">
+<meta name="keywords" content="中国农业银行,课程演示,网页设计,理财产品,乡村振兴">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/wangicon.css">
+<link rel="stylesheet" href="css/wangyiming.css">
+
+</head>
+<body>
+<div class="wang-topbar">
+  <div class="wang-container">
+    <div class="wang-topbar__left">
+      <span><i class="wang-icon icon-phone"></i> 客服热线 95599</span>
+      <a href="about.html">投资者关系</a>
+      <a href="about.html#contact">人才招聘</a>
+      <a href="about.html#faq">安全中心</a>
+    </div>
+    <div class="wang-topbar__right">
+      <a href="branch.html">服务网点</a>
+      <a href="about.html#faq">帮助中心</a>
+      <a href="admin/login.html">管理入口</a>
+    </div>
+  </div>
+</div>
+<header class="wang-header">
+  <div class="wang-container wang-header__inner">
+    <a class="wang-logo" href="index.html" aria-label="中国农业银行课程演示站首页">
+      <span class="wang-logo__mark"><svg viewBox="0 0 48 48" role="img" aria-label="中国农业银行课程演示站标">
+  <circle cx="24" cy="24" r="23" fill="#0B3A2A"/>
+  <circle cx="24" cy="24" r="19.5" fill="none" stroke="#C6A45E" stroke-opacity="0.55" stroke-width="0.8"/>
+  <path d="M24 8.5c6.6 4.2 10.4 9.2 10.4 14.8 0 7.6-4.8 12.6-10.4 14.9-5.6-2.3-10.4-7.3-10.4-14.9C13.6 17.7 17.4 12.7 24 8.5z" fill="#C6A45E"/>
+  <path d="M24 12.6v23.4M24 21.2l6.2-4.4M24 26.5l-6.2-4.4M24 31l5.2-3.7" stroke="#0B3A2A" stroke-width="1.7" stroke-linecap="round"/>
+</svg></span>
+      <span class="wang-logo__text">
+        <span class="wang-logo__cn">中国农业银行</span>
+        <span class="wang-logo__en">Agricultural Bank of China · Course Demo</span>
+      </span>
+    </a>
+    <nav class="wang-nav" aria-label="主导航">
+      <a class="wang-nav__link is-active" href="index.html">首页</a>
+          <a class="wang-nav__link" href="list.html">个人金融</a>
+          <a class="wang-nav__link" href="list.html?category=wealth">理财产品</a>
+          <a class="wang-nav__link" href="ai.html">智慧客服</a>
+          <a class="wang-nav__link" href="rate.html">利率工具</a>
+          <a class="wang-nav__link" href="branch.html">网点查询</a>
+          <a class="wang-nav__link" href="about.html">关于农行</a>
+    </nav>
+    <div class="wang-header__actions">
+      <a class="wang-iconbtn" href="search.html" aria-label="搜索"><i class="wang-icon icon-search"></i></a>
+      <a class="wang-header__login" href="login.html">登录 / 注册</a>
+      <a class="wang-header__user" href="profile.html"><i>王</i><span>王一鸣</span></a>
+      <a class="wang-btn wang-btn--primary wang-btn--sm" href="ai.html">手机银行</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="wang-hero" id="wangHero" aria-label="首页焦点图">
+    <div class="wang-hero__slides">
+      <div class="wang-hero__slide is-active"><img src="images/hero-rural.jpg" alt="金色麦田与城市天际线"></div>
+      <div class="wang-hero__slide"><img src="images/hero-city.jpg" alt="现代金融商务建筑"></div>
+      <div class="wang-hero__slide"><img src="images/hero-digital.jpg" alt="绿色数字金融光影"></div>
+    </div>
+    <div class="wang-hero__mask"></div>
+    <canvas class="wang-hero__canvas" id="wangHeroCanvas" aria-hidden="true"></canvas>
+    <div class="wang-container wang-hero__inner">
+      <div class="wang-hero__content" id="wangHeroContent">
+        <p class="wang-hero__eyebrow" id="wangHeroEyebrow">服务乡村振兴</p>
+        <h1 class="wang-hero__title" id="wangHeroTitle">金融活水<br><em>润泽沃野</em></h1>
+        <p class="wang-hero__desc" id="wangHeroDesc">从田间地头到城市街巷，以稳健的金融服务连接产业与生活，让每一份托付都有回响。</p>
+        <div class="wang-hero__actions">
+          <a class="wang-btn wang-btn--gold" id="wangHeroLink" href="list.html?category=rural">探索惠农产品 <i class="wang-icon icon-arrow-right"></i></a>
+          <a class="wang-btn wang-btn--light" href="about.html">了解农行</a>
+        </div>
+      </div>
+    </div>
+    <aside class="wang-ratecard" aria-label="最新挂牌利率">
+      <div class="wang-ratecard__head">
+        <h3>最新挂牌利率</h3>
+        <span class="wang-ratecard__date" id="wangRateDate">2026-11-26</span>
+      </div>
+      <div class="wang-ratecard__row"><span>一年期整存整取</span><strong id="wangRateOne">1.10<small>%</small></strong></div>
+      <div class="wang-ratecard__row"><span>三年期整存整取</span><strong id="wangRateThree">1.50<small>%</small></strong></div>
+      <div class="wang-ratecard__row"><span>个人住房贷款</span><strong id="wangRateLoan">3.10<small>%</small></strong></div>
+      <a class="wang-ratecard__more" href="rate.html">查看完整利率与计算器 <i class="wang-icon icon-arrow-right"></i></a>
+    </aside>
+    <div class="wang-hero__rail">
+      <div class="wang-container">
+        <div class="wang-hero__dots" id="wangHeroDots">
+          <button type="button" class="wang-hero__dot is-active" data-slide="0"><i></i>01</button>
+          <button type="button" class="wang-hero__dot" data-slide="1"><i></i>02</button>
+          <button type="button" class="wang-hero__dot" data-slide="2"><i></i>03</button>
+        </div>
+        <div class="wang-hero__arrows">
+          <button type="button" class="wang-hero__arrow" data-dir="-1" aria-label="上一张"><i class="wang-icon icon-chevron-left"></i></button>
+          <button type="button" class="wang-hero__arrow" data-dir="1" aria-label="下一张"><i class="wang-icon icon-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wang-quick" aria-label="快捷服务">
+    <div class="wang-container">
+      <div class="wang-quick__panel">
+        <a class="wang-quick__item" href="list.html?category=savings">
+          <span class="wang-quick__icon"><i class="wang-icon icon-vault"></i></span>
+          <strong>储蓄存款</strong><small>稳健本息保障</small>
+        </a>
+        <a class="wang-quick__item" href="list.html?category=wealth">
+          <span class="wang-quick__icon"><i class="wang-icon icon-chart"></i></span>
+          <strong>理财产品</strong><small>多元资产配置</small>
+        </a>
+        <a class="wang-quick__item" href="list.html?category=loan">
+          <span class="wang-quick__icon"><i class="wang-icon icon-note"></i></span>
+          <strong>贷款服务</strong><small>线上快速申请</small>
+        </a>
+        <a class="wang-quick__item" href="list.html?category=card">
+          <span class="wang-quick__icon"><i class="wang-icon icon-card"></i></span>
+          <strong>信用卡</strong><small>金穗主题权益</small>
+        </a>
+        <a class="wang-quick__item" href="rate.html">
+          <span class="wang-quick__icon"><i class="wang-icon icon-calc"></i></span>
+          <strong>利率工具</strong><small>收益快速测算</small>
+        </a>
+        <a class="wang-quick__item" href="branch.html">
+          <span class="wang-quick__icon"><i class="wang-icon icon-location"></i></span>
+          <strong>网点查询</strong><small>就近预约办理</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wang-section">
+    <div class="wang-container">
+      <div class="wang-section-head">
+        <div>
+          <p class="wang-section-head__eyebrow">Product Center</p>
+          <h2>精选金融产品</h2>
+          <p class="wang-section-head__desc">覆盖储蓄、理财、贷款与信用卡的完整产品体系，数据由后台产品库实时驱动。</p>
+        </div>
+        <div class="wang-tabs" id="wangHomeTabs">
+          <button type="button" class="wang-tabs__btn is-active" data-cat="all">全部</button>
+          <button type="button" class="wang-tabs__btn" data-cat="wealth">理财</button>
+          <button type="button" class="wang-tabs__btn" data-cat="loan">贷款</button>
+          <button type="button" class="wang-tabs__btn" data-cat="card">信用卡</button>
+          <button type="button" class="wang-tabs__btn" data-cat="rural">乡村振兴</button>
+        </div>
+      </div>
+      <div class="wang-cards" id="wangHomeProducts">
+        <div class="wang-skeleton"><div class="wang-skeleton__media"></div><div class="wang-skeleton__body"><div class="wang-skeleton__line" style="width:60%"></div><div class="wang-skeleton__line" style="width:85%"></div><div class="wang-skeleton__line" style="width:45%"></div></div></div>
+        <div class="wang-skeleton"><div class="wang-skeleton__media"></div><div class="wang-skeleton__body"><div class="wang-skeleton__line" style="width:55%"></div><div class="wang-skeleton__line" style="width:80%"></div><div class="wang-skeleton__line" style="width:50%"></div></div></div>
+        <div class="wang-skeleton"><div class="wang-skeleton__media"></div><div class="wang-skeleton__body"><div class="wang-skeleton__line" style="width:65%"></div><div class="wang-skeleton__line" style="width:75%"></div><div class="wang-skeleton__line" style="width:40%"></div></div></div>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <a class="wang-btn wang-btn--ghost" href="list.html">查看全部产品 <i class="wang-icon icon-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wang-stats">
+    <div class="wang-container">
+      <div class="wang-stats__head wang-reveal">
+        <p>OUR FOOTPRINT</p>
+        <h2>以数字连接金融服务</h2>
+      </div>
+      <div class="wang-stats__grid" id="wangHomeStats">
+        <div class="wang-stats__item wang-reveal">
+          <div class="wang-stats__num"><span data-count="0">0</span><small>款</small></div>
+          <div class="wang-stats__label">在售金融产品</div>
+        </div>
+        <div class="wang-stats__item wang-reveal wang-reveal--delay-1">
+          <div class="wang-stats__num"><span data-count="0">0</span><small>家</small></div>
+          <div class="wang-stats__label">线下营业网点</div>
+        </div>
+        <div class="wang-stats__item wang-reveal wang-reveal--delay-2">
+          <div class="wang-stats__num"><span data-count="0">0</span><small>座</small></div>
+          <div class="wang-stats__label">覆盖服务城市</div>
+        </div>
+        <div class="wang-stats__item wang-reveal wang-reveal--delay-3">
+          <div class="wang-stats__num"><span data-count="0">0</span><small>次</small></div>
+          <div class="wang-stats__label">智能客服咨询</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wang-section">
+    <div class="wang-container">
+      <div class="wang-rural">
+        <div class="wang-rural__media wang-reveal">
+          <img src="images/news-rural.jpg" alt="农户在田间使用手机办理金融服务">
+          <div class="wang-rural__badge"><strong>1,000<small>元起</small></strong><span>普惠理财低门槛</span></div>
+        </div>
+        <div class="wang-reveal wang-reveal--delay-1">
+          <p class="wang-section-head__eyebrow">Rural Revitalization</p>
+          <h2 style="font-family:var(--wang-font-display);font-size:36px;letter-spacing:.06em">金融活水，流向田野</h2>
+          <p style="margin-top:16px;font-size:14px;line-height:2;color:var(--wang-muted)">围绕粮食安全、乡村产业与农民增收，构建“线上 + 线下”的县域金融服务体系，让金融资源真正抵达田间地头。</p>
+          <ul class="wang-rural__list">
+            <li><i class="wang-icon icon-check"></i><div><strong>惠农 e 贷 · 纯信用线上融资</strong><p>依托涉农数据授信，最高 30 万元，随借随还、按日计息。</p></div></li>
+            <li><i class="wang-icon icon-check"></i><div><strong>乡村振兴主题理财 · 普惠低门槛</strong><p>1000 元起购，资金重点投向高标准农田与乡村产业项目。</p></div></li>
+            <li><i class="wang-icon icon-check"></i><div><strong>惠农通服务点 · 基础金融不出村</strong><p>小额存取、转账缴费、社保查询一站式办理，覆盖乡镇行政村。</p></div></li>
+          </ul>
+          <div class="wang-rural__actions">
+            <a class="wang-btn wang-btn--primary" href="list.html?category=rural">查看乡村振兴产品</a>
+            <a class="wang-textlink" href="about.html">了解服务网络 <i class="wang-icon icon-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wang-section wang-section--ivory">
+    <div class="wang-container">
+      <div class="wang-section-head">
+        <div>
+          <p class="wang-section-head__eyebrow">News Center</p>
+          <h2>农行资讯</h2>
+          <p class="wang-section-head__desc">关注乡村金融、绿色金融与数字服务的最新动态。</p>
+        </div>
+        <a class="wang-section-head__link" href="search.html?kw=乡村振兴">查看更多资讯 <i class="wang-icon icon-arrow-right"></i></a>
+      </div>
+      <div class="wang-news" id="wangHomeNews"></div>
+    </div>
+  </section>
+
+  <section class="wang-section wang-section--tight">
+    <div class="wang-container">
+      <div class="wang-aibanner wang-reveal">
+        <div>
+          <p class="wang-section-head__eyebrow" style="color:var(--wang-gold-300)">AI Assistant</p>
+          <h2>有疑问？<br>让 <em>AI 智能客服</em> 先为您解答</h2>
+          <p>产品选择、利率查询、网点营业时间……用自然语言提问，智能客服结合本站产品库即时回答，复杂问题可转人工。</p>
+          <div class="wang-aibanner__actions">
+            <a class="wang-btn wang-btn--gold" href="ai.html">立即咨询 <i class="wang-icon icon-arrow-right"></i></a>
+            <a class="wang-btn wang-btn--light" href="about.html#faq">常见问题</a>
+          </div>
+        </div>
+        <div class="wang-aibanner__chat" aria-hidden="true">
+          <div class="wang-aibanner__msg wang-aibanner__msg--user">有哪些适合短期资金的稳健理财？</div>
+          <div class="wang-aibanner__msg">您好，可以关注 <b>农银安心·天天利</b>（R1，T+1 赎回）与 <b>农银稳健·90 天持有</b>（R2），前者流动性更好，后者收益空间相对更高。</div>
+          <div class="wang-aibanner__msg wang-aibanner__msg--user">一年期存款利率是多少？</div>
+          <div class="wang-aibanner__msg">最新一年期整存整取挂牌利率为 <b>1.10%</b>，可在“利率工具”页面查看完整利率表。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wang-footer">
+  <div class="wang-container">
+    <div class="wang-footer__main">
+      <div class="wang-footer__brand">
+        <a class="wang-logo" href="index.html">
+          <span class="wang-logo__mark"><svg viewBox="0 0 48 48" role="img" aria-label="中国农业银行课程演示站标">
+  <circle cx="24" cy="24" r="23" fill="#0B3A2A"/>
+  <circle cx="24" cy="24" r="19.5" fill="none" stroke="#C6A45E" stroke-opacity="0.55" stroke-width="0.8"/>
+  <path d="M24 8.5c6.6 4.2 10.4 9.2 10.4 14.8 0 7.6-4.8 12.6-10.4 14.9-5.6-2.3-10.4-7.3-10.4-14.9C13.6 17.7 17.4 12.7 24 8.5z" fill="#C6A45E"/>
+  <path d="M24 12.6v23.4M24 21.2l6.2-4.4M24 26.5l-6.2-4.4M24 31l5.2-3.7" stroke="#0B3A2A" stroke-width="1.7" stroke-linecap="round"/>
+</svg></span>
+          <span class="wang-logo__text">
+            <span class="wang-logo__cn">中国农业银行</span>
+            <span class="wang-logo__en">Agricultural Bank of China</span>
+          </span>
+        </a>
+        <p class="wang-footer__slogan">金融活水 润泽沃野</p>
+        <p class="wang-footer__desc">面向乡村全面振兴与居民美好生活的金融服务平台，以稳健经营与数字科技连接每一次托付。</p>
+      </div>
+      <div>
+        <h4>了解农行</h4>
+        <div class="wang-footer__links">
+          <a href="about.html">农行简介</a>
+          <a href="about.html#history">发展历程</a>
+          <a href="about.html#culture">企业文化</a>
+          <a href="list.html?category=rural">服务乡村振兴</a>
+          <a href="about.html#contact">联系我们</a>
+        </div>
+      </div>
+      <div>
+        <h4>业务办理</h4>
+        <div class="wang-footer__links">
+          <a href="list.html?category=savings">储蓄存款</a>
+          <a href="list.html?category=wealth">理财产品</a>
+          <a href="list.html?category=loan">贷款服务</a>
+          <a href="list.html?category=card">信用卡</a>
+          <a href="list.html?category=rural">乡村振兴</a>
+        </div>
+      </div>
+      <div>
+        <h4>客户服务</h4>
+        <div class="wang-footer__links">
+          <a href="rate.html">存贷款利率</a>
+          <a href="branch.html">营业网点</a>
+          <a href="ai.html">智能客服</a>
+          <a href="search.html">全站搜索</a>
+          <a href="about.html#faq">常见问题</a>
+        </div>
+      </div>
+      <div>
+        <h4>联系农行</h4>
+        <div class="wang-footer__contact">
+          <span class="wang-footer__hotline">95599</span>
+          <p><i class="wang-icon icon-phone"></i><span>信用卡客服：400-669-5599</span></p>
+          <p><i class="wang-icon icon-location"></i><span>辽宁省大连市软件园路 8 号（课程演示地址）</span></p>
+          <p><i class="wang-icon icon-clock"></i><span>网点服务：周一至周六 09:00-17:00</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="wang-footer__bottom">
+      <div>本站为《高级网页设计 I》三级项目<strong>课程教学演示站点</strong>，非中国农业银行官方网站；页面产品、利率与用户数据均为教学模拟数据。</div>
+      <div>© <span data-wang-year>2026</span> 王一鸣 · 24002060518 · 仅供学习交流</div>
+    </div>
+  </div>
+</footer>
+<button type="button" class="wang-backtop" id="wangBacktop" aria-label="返回顶部"><i class="wang-icon icon-chevron-down"></i></button>
+<script src="js/wang-common.js"></script>
+<script src="js/wang-home.js"></script>
+</body>
+</html>
