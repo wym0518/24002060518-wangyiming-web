@@ -409,8 +409,8 @@ async function wangHandleApi(req, res, url) {
 
   if (p === '/api/risk/assess' && method === 'POST') {
     const answers = Array.isArray(body.answers) ? body.answers.map((n) => Number(n)) : [];
-    if (answers.length !== 5 || answers.some((n) => !Number.isInteger(n) || n < 1 || n > 4)) {
-      return wangFail(res, 400, '请完成全部 5 道测评题');
+    if (answers.length !== 6 || answers.some((n) => !Number.isInteger(n) || n < 1 || n > 4)) {
+      return wangFail(res, 400, '请完成全部 6 道测评题');
     }
     const user = wangGetUser(req);
     const result = wangRiskAssess(answers);
@@ -423,6 +423,16 @@ async function wangHandleApi(req, res, url) {
       JSON.stringify(answers), result.recommendations[0] ? result.recommendations[0].id : null, wangNow()
     );
     return wangOk(res, { ...result, saved: !!user, assessed_at: wangNow() }, '测评完成');
+  }
+
+  if (p === '/api/risk/history' && method === 'GET') {
+    const user = wangRequireLogin(req, res);
+    if (!user) return;
+    const rows = wangDb.prepare(`
+      SELECT id, score, risk_level, risk_label, created_at FROM wang_assessments
+      WHERE user_id = ? ORDER BY id DESC LIMIT 8
+    `).all(user.id).reverse();
+    return wangOk(res, rows);
   }
 
   if (p === '/api/risk/latest' && method === 'GET') {

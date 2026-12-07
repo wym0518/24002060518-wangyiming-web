@@ -3,11 +3,12 @@
  * 姓名：王一鸣    学号：24002060518    时间：2026-12-08
  *
  * 算法说明：
- * 1. 5 道风险测评题，每题选项分值 1-4，总分 5-20，映射为 R1/R2/R3 三档风险等级；
- * 2. 从投资类产品中筛选“风险等级不高于用户等级”的候选集（遵循适当性原则）；
+ * 1. 6 道题：前 5 题每题 1-4 分，总分 5-20，映射为 R1/R2/R3 三档风险等级；第 6 题为计划投资金额；
+ * 2. 从投资类产品中筛选“风险等级不高于用户等级且起购金额不超过预算”的候选集（适当性 + 预算约束）；
  * 3. 对每个候选产品计算四维得分：
  *    风险契合度（权重 0.42）、期限匹配度（0.25）、收益相对水平（0.20）、关注热度（0.13）；
- * 4. 加权求和得到 0-100 匹配度，排序后返回 Top6，并给出可解释的匹配理由。
+ * 4. 加权求和得到 0-100 匹配度，排序后返回最多 6 款，并给出可解释的匹配理由；
+ * 5. 同时输出五维能力画像，用于雷达图展示。
  */
 'use strict';
 
@@ -50,6 +51,9 @@ const WANG_RISK_LEVELS = {
 };
 
 const WANG_TERM_PREF = [0, 90, 365, 1095];
+const WANG_BUDGETS = [10000, 100000, 500000, 1000000];
+const WANG_BUDGET_LABELS = ['1 万元以下', '1 - 10 万元', '10 - 50 万元', '50 万元以上'];
+const WANG_DIMENSIONS = ['投资经验', '风险承受', '投资期限', '资产占比', '收益预期'];
 
 function wangRiskMeta(level) {
   return WANG_RISK_LEVELS[level] || WANG_RISK_LEVELS[2];
@@ -89,12 +93,16 @@ function wangLabelProduct(row) {
  * @returns {object} 测评结果与推荐列表
  */
 function wangRiskAssess(answers) {
-  const score = answers.reduce((sum, n) => sum + Number(n), 0);
+  const score = answers.slice(0, 5).reduce((sum, n) => sum + Number(n), 0);
   let level = 1;
   if (score >= 15) level = 3;
   else if (score >= 10) level = 2;
 
   const preferDays = WANG_TERM_PREF[Math.min(3, Math.max(0, Number(answers[2]) - 1))];
+  const budgetIndex = Math.min(3, Math.max(0, Number(answers[5] || 2) - 1));
+  const budget = WANG_BUDGETS[budgetIndex];
+  const budgetLabel = WANG_BUDGET_LABELS[budgetIndex];
+
   const rows = wangDb.prepare(`
     SELECT p.*, c.name AS category_name, c.slug AS category_slug
     FROM wang_products p
@@ -102,7 +110,9 @@ function wangRiskAssess(answers) {
     WHERE p.status = 1 AND c.slug IN ('savings', 'wealth', 'rural')
   `).all().map(wangLabelProduct);
 
-  let candidates = rows.filter((p) => p.risk_level <= level);
+  // 适当性优先：不高于用户风险等级；预算内优先，候选不足时逐级放宽
+  let candidates = rows.filter((p) => p.risk_level <= level && p.min_amount <= budget);
+  if (candidates.length < 3) candidates = rows.filter((p) => p.risk_level <= level);
   if (candidates.length < 3) candidates = rows;
 
   const maxSales = Math.max(1, ...candidates.map((p) => p.sales || 0));
@@ -125,6 +135,7 @@ function wangRiskAssess(answers) {
     if (yieldScore >= 72) reasons.push('收益表现较优');
     if (heatScore >= 65) reasons.push('关注度较高');
     if (p.min_amount <= 1000) reasons.push('低门槛');
+    if (p.min_amount <= budget) reasons.push('预算范围内');
     if (!reasons.length) reasons.push('综合评分较优');
 
     return {
@@ -146,6 +157,9 @@ function wangRiskAssess(answers) {
     allocation: meta.allocation,
     answers,
     prefer_days: preferDays,
+    budget,
+    budget_label: budgetLabel,
+    dimensions: WANG_DIMENSIONS.map((name, i) => ({ name, value: Math.min(100, Math.max(0, Number(answers[i]) * 25)) })),
     recommendations
   };
 }
