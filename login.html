@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 姓名：王一鸣  学号：24002060518  时间：2026-11-26 -->
+<title>用户登录 - 中国农业银行（课程演示）</title>
+<meta name="description" content="登录中国农业银行课程演示网站，管理收藏、查看咨询记录与个人资料。">
+<meta name="keywords" content="中国农业银行,课程演示,网页设计,理财产品,乡村振兴">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/wangicon.css">
+<link rel="stylesheet" href="css/wangyiming.css">
+
+</head>
+<body>
+<div class="wang-topbar">
+  <div class="wang-container">
+    <div class="wang-topbar__left">
+      <span><i class="wang-icon icon-phone"></i> 客服热线 95599</span>
+      <a href="about.html">投资者关系</a>
+      <a href="about.html#contact">人才招聘</a>
+      <a href="about.html#faq">安全中心</a>
+    </div>
+    <div class="wang-topbar__right">
+      <a href="branch.html">服务网点</a>
+      <a href="about.html#faq">帮助中心</a>
+      <a href="admin/login.html">管理入口</a>
+    </div>
+  </div>
+</div>
+<header class="wang-header">
+  <div class="wang-container wang-header__inner">
+    <a class="wang-logo" href="index.html" aria-label="中国农业银行课程演示站首页">
+      <span class="wang-logo__mark"><svg viewBox="0 0 48 48" role="img" aria-label="中国农业银行课程演示站标">
+  <circle cx="24" cy="24" r="23" fill="#0B3A2A"/>
+  <circle cx="24" cy="24" r="19.5" fill="none" stroke="#C6A45E" stroke-opacity="0.55" stroke-width="0.8"/>
+  <path d="M24 8.5c6.6 4.2 10.4 9.2 10.4 14.8 0 7.6-4.8 12.6-10.4 14.9-5.6-2.3-10.4-7.3-10.4-14.9C13.6 17.7 17.4 12.7 24 8.5z" fill="#C6A45E"/>
+  <path d="M24 12.6v23.4M24 21.2l6.2-4.4M24 26.5l-6.2-4.4M24 31l5.2-3.7" stroke="#0B3A2A" stroke-width="1.7" stroke-linecap="round"/>
+</svg></span>
+      <span class="wang-logo__text">
+        <span class="wang-logo__cn">中国农业银行</span>
+        <span class="wang-logo__en">Agricultural Bank of China · Course Demo</span>
+      </span>
+    </a>
+    <nav class="wang-nav" aria-label="主导航">
+      <a class="wang-nav__link" href="index.html">首页</a>
+          <a class="wang-nav__link" href="list.html">个人金融</a>
+          <a class="wang-nav__link" href="list.html?category=wealth">理财产品</a>
+          <a class="wang-nav__link" href="ai.html">智慧客服</a>
+          <a class="wang-nav__link" href="rate.html">利率工具</a>
+          <a class="wang-nav__link" href="branch.html">网点查询</a>
+          <a class="wang-nav__link" href="about.html">关于农行</a>
+    </nav>
+    <div class="wang-header__actions">
+      <a class="wang-iconbtn" href="search.html" aria-label="搜索"><i class="wang-icon icon-search"></i></a>
+      <a class="wang-header__login" href="login.html">登录 / 注册</a>
+      <a class="wang-header__user" href="profile.html"><i>王</i><span>王一鸣</span></a>
+      <a class="wang-btn wang-btn--primary wang-btn--sm" href="ai.html">手机银行</a>
+    </div>
+  </div>
+</header>
+<main class="wang-auth">
+  <section class="wang-auth__visual">
+    <img src="images/hero-city.jpg" alt="现代金融商务建筑">
+    <p class="wang-hero__eyebrow">WELCOME BACK</p>
+    <h1 class="wang-auth__quote">以稳健守护托付<br>让金融<em>更有温度</em></h1>
+    <p class="wang-auth__sub">登录后可收藏产品、查看智能客服咨询记录，并保持登录状态免重复输入。</p>
+    <ul class="wang-auth__points">
+      <li><i class="wang-icon icon-shield"></i>密码加盐加密存储</li>
+      <li><i class="wang-icon icon-check"></i>图形验证码校验</li>
+      <li><i class="wang-icon icon-clock"></i>登录态 7 天保持</li>
+    </ul>
+  </section>
+  <section class="wang-auth__panel">
+    <div class="wang-authform">
+      <div class="wang-authform__head">
+        <h1>欢迎回来</h1>
+        <p>请使用您的账号登录，带 * 为必填项</p>
+      </div>
+      <form id="wangLoginForm" novalidate>
+        <div class="wang-field" data-field="username">
+          <label class="wang-field__label" for="wangLoginUser">用户名 *</label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-user"></i>
+            <input class="wang-input" type="text" id="wangLoginUser" name="username" autocomplete="username" placeholder="请输入用户名">
+          </div>
+          <p class="wang-field__error">用户名格式不正确</p>
+        </div>
+        <div class="wang-field" data-field="password">
+          <label class="wang-field__label" for="wangLoginPass">密码 *
+            <a href="about.html#faq">忘记密码？</a>
+          </label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-shield"></i>
+            <input class="wang-input has-toggle" type="password" id="wangLoginPass" name="password" autocomplete="current-password" placeholder="请输入登录密码">
+            <button type="button" class="wang-field__toggle" data-toggle="wangLoginPass" aria-label="显示或隐藏密码"><i class="wang-icon icon-eye"></i></button>
+          </div>
+          <p class="wang-field__error">密码长度需为 8-20 位</p>
+        </div>
+        <div class="wang-field" data-field="captcha">
+          <label class="wang-field__label" for="wangLoginCaptcha">图形验证码 *</label>
+          <div class="wang-captcha">
+            <input class="wang-input" type="text" id="wangLoginCaptcha" name="captcha" maxlength="3" placeholder="请输入计算结果" autocomplete="off">
+            <button type="button" class="wang-captcha__img" id="wangLoginCaptchaImg" aria-label="点击刷新验证码">加载中</button>
+          </div>
+          <p class="wang-field__error">验证码错误</p>
+        </div>
+        <label class="wang-agreement">
+          <input type="checkbox" id="wangLoginRemember" checked>
+          <span>记住我的登录状态，并同意 <a href="about.html#faq">用户协议</a> 与 <a href="about.html#faq">隐私政策</a></span>
+        </label>
+        <button type="submit" class="wang-btn wang-btn--primary wang-btn--block" id="wangLoginSubmit">登录</button>
+      </form>
+      <p class="wang-authform__foot">还没有账号？<a href="register.html">立即注册</a> · <a href="admin/login.html">管理员登录</a></p>
+      <div class="wang-authform__demo">
+        演示账号：<strong>wangyiming</strong> / <strong>Wang@123456</strong><br>
+        管理员账号：<strong>admin</strong> / <strong>Admin@123456</strong>（用于后台管理演示）
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wang-footer">
+  <div class="wang-container">
+    <div class="wang-footer__main">
+      <div class="wang-footer__brand">
+        <a class="wang-logo" href="index.html">
+          <span class="wang-logo__mark"><svg viewBox="0 0 48 48" role="img" aria-label="中国农业银行课程演示站标">
+  <circle cx="24" cy="24" r="23" fill="#0B3A2A"/>
+  <circle cx="24" cy="24" r="19.5" fill="none" stroke="#C6A45E" stroke-opacity="0.55" stroke-width="0.8"/>
+  <path d="M24 8.5c6.6 4.2 10.4 9.2 10.4 14.8 0 7.6-4.8 12.6-10.4 14.9-5.6-2.3-10.4-7.3-10.4-14.9C13.6 17.7 17.4 12.7 24 8.5z" fill="#C6A45E"/>
+  <path d="M24 12.6v23.4M24 21.2l6.2-4.4M24 26.5l-6.2-4.4M24 31l5.2-3.7" stroke="#0B3A2A" stroke-width="1.7" stroke-linecap="round"/>
+</svg></span>
+          <span class="wang-logo__text">
+            <span class="wang-logo__cn">中国农业银行</span>
+            <span class="wang-logo__en">Agricultural Bank of China</span>
+          </span>
+        </a>
+        <p class="wang-footer__slogan">金融活水 润泽沃野</p>
+        <p class="wang-footer__desc">面向乡村全面振兴与居民美好生活的金融服务平台，以稳健经营与数字科技连接每一次托付。</p>
+      </div>
+      <div>
+        <h4>了解农行</h4>
+        <div class="wang-footer__links">
+          <a href="about.html">农行简介</a>
+          <a href="about.html#history">发展历程</a>
+          <a href="about.html#culture">企业文化</a>
+          <a href="list.html?category=rural">服务乡村振兴</a>
+          <a href="about.html#contact">联系我们</a>
+        </div>
+      </div>
+      <div>
+        <h4>业务办理</h4>
+        <div class="wang-footer__links">
+          <a href="list.html?category=savings">储蓄存款</a>
+          <a href="list.html?category=wealth">理财产品</a>
+          <a href="list.html?category=loan">贷款服务</a>
+          <a href="list.html?category=card">信用卡</a>
+          <a href="list.html?category=rural">乡村振兴</a>
+        </div>
+      </div>
+      <div>
+        <h4>客户服务</h4>
+        <div class="wang-footer__links">
+          <a href="rate.html">存贷款利率</a>
+          <a href="branch.html">营业网点</a>
+          <a href="ai.html">智能客服</a>
+          <a href="search.html">全站搜索</a>
+          <a href="about.html#faq">常见问题</a>
+        </div>
+      </div>
+      <div>
+        <h4>联系农行</h4>
+        <div class="wang-footer__contact">
+          <span class="wang-footer__hotline">95599</span>
+          <p><i class="wang-icon icon-phone"></i><span>信用卡客服：400-669-5599</span></p>
+          <p><i class="wang-icon icon-location"></i><span>辽宁省大连市软件园路 8 号（课程演示地址）</span></p>
+          <p><i class="wang-icon icon-clock"></i><span>网点服务：周一至周六 09:00-17:00</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="wang-footer__bottom">
+      <div>本站为《高级网页设计 I》三级项目<strong>课程教学演示站点</strong>，非中国农业银行官方网站；页面产品、利率与用户数据均为教学模拟数据。</div>
+      <div>© <span data-wang-year>2026</span> 王一鸣 · 24002060518 · 仅供学习交流</div>
+    </div>
+  </div>
+</footer>
+<button type="button" class="wang-backtop" id="wangBacktop" aria-label="返回顶部"><i class="wang-icon icon-chevron-down"></i></button>
+<script src="js/wang-common.js"></script>
+<script src="js/wang-auth.js"></script>
+</body>
+</html>
