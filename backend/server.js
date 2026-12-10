@@ -11,6 +11,24 @@ const http = require('node:http');
 const path = require('node:path');
 const fs = require('node:fs');
 const crypto = require('node:crypto');
+
+/* 读取项目根目录 .env（零第三方依赖）；密钥只留在服务端，不进入前端与 Git */
+(function wangLoadEnv() {
+  const envPath = path.resolve(__dirname, '..', '.env');
+  if (!fs.existsSync(envPath)) return;
+  fs.readFileSync(envPath, 'utf8').split(/\r?\n/).forEach((line) => {
+    const text = line.trim();
+    if (!text || text.startsWith('#') || text.indexOf('=') < 0) return;
+    const index = text.indexOf('=');
+    const key = text.slice(0, index).trim();
+    let value = text.slice(index + 1).trim();
+    if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+      value = value.slice(1, -1);
+    }
+    if (key && process.env[key] === undefined) process.env[key] = value;
+  });
+})();
+
 const { wangDb } = require('./db');
 const {
   wangOk, wangFail, wangNow, wangHashPassword, wangVerifyPassword,
@@ -267,7 +285,7 @@ async function wangHandleAiChat(req, res, body, user) {
     answer: result.answer,
     intent: result.intent,
     source: result.source,
-    mode: result.source === 'llm' ? '大模型在线回答' : '本地知识库检索'
+    mode: result.source === 'llm' ? '大模型在线' : '本地知识库'
   });
 }
 
@@ -403,7 +421,9 @@ async function wangHandleApi(req, res, url) {
       branchCount: wangDb.prepare('SELECT COUNT(*) AS n FROM wang_branches').get().n,
       userCount: wangDb.prepare("SELECT COUNT(*) AS n FROM wang_users WHERE role = 'user'").get().n,
       messageCount: wangDb.prepare('SELECT COUNT(*) AS n FROM wang_messages').get().n,
-      cityCount: wangDb.prepare('SELECT COUNT(DISTINCT city) AS n FROM wang_branches').get().n
+      cityCount: wangDb.prepare('SELECT COUNT(DISTINCT city) AS n FROM wang_branches').get().n,
+      llmMode: wangLlmConfig.apiKey ? 'remote' : 'local',
+      llmModel: wangLlmConfig.apiKey ? wangLlmConfig.model : ''
     });
   }
 

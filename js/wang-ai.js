@@ -138,6 +138,15 @@
     btn.addEventListener('click', () => send(btn.dataset.question));
   });
 
+  api.get('/api/stats/public').then((data) => {
+    if (data && data.llmMode === 'remote') {
+      modeEl.textContent = '大模型在线';
+      modeEl.title = data.llmModel || 'OpenAI 兼容大模型';
+    } else {
+      modeEl.textContent = '本地知识库';
+    }
+  }).catch(() => {});
+
   restoreHistory();
   input.focus();
 })();

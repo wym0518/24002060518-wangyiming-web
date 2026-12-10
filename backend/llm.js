@@ -12,8 +12,8 @@ const { wangDb } = require('./db');
 
 const wangLlmConfig = {
   apiKey: process.env.LLM_API_KEY || process.env.DEEPSEEK_API_KEY || process.env.OPENAI_API_KEY || '',
-  baseUrl: process.env.LLM_BASE_URL || 'https://api.deepseek.com/v1',
-  model: process.env.LLM_MODEL || 'deepseek-chat'
+  baseUrl: process.env.LLM_BASE_URL || 'https://api.siliconflow.cn/v1',
+  model: process.env.LLM_MODEL || 'Qwen/Qwen2.5-7B-Instruct'
 };
 
 const wangIntentRules = [
@@ -112,7 +112,7 @@ function wangLocalAnswer(question) {
   };
 }
 
-/** 调用 OpenAI 兼容接口（DeepSeek / 通义 / 火山等均可通过环境变量切换） */
+/** 调用 OpenAI 兼容接口（硅基流动 / DeepSeek / 通义 / 火山等均可通过环境变量切换） */
 async function wangCallLlm(question, history) {
   if (!wangLlmConfig.apiKey) return null;
   const kb = wangBuildKnowledge();
