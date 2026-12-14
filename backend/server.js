@@ -38,6 +38,7 @@ const { wangAsk, wangLlmConfig } = require('./llm');
 const { wangRiskAssess } = require('./risk');
 
 const wangPort = Number(process.env.PORT || 5173);
+const wangAdminInviteCode = String(process.env.ADMIN_INVITE_CODE || '').trim();
 const wangRoot = path.resolve(__dirname, '..');
 
 /* ------------------------------ 图形验证码 ------------------------------ */
@@ -71,6 +72,12 @@ function wangCheckCaptcha(id, value) {
   wangCaptchaStore.delete(id);
   if (Date.now() > item.expire) return false;
   return String(value).trim() === String(item.answer);
+}
+
+function wangSafeEqual(a, b) {
+  const left = Buffer.from(String(a));
+  const right = Buffer.from(String(b));
+  return left.length === right.length && crypto.timingSafeEqual(left, right);
 }
 
 // 定期清理过期验证码
@@ -496,6 +503,50 @@ async function wangHandleApi(req, res, url) {
       token,
       user: { id: Number(info.lastInsertRowid), username, real_name: realName || username, phone, email, role: 'user' }
     }, '注册成功');
+  }
+
+  /* ---------- 管理员注册（邀请码） ---------- */
+  if (p === '/api/admin/register' && method === 'POST') {
+    const ip = req.socket.remoteAddress || 'unknown';
+    if (!wangRateLimit(`admin-register:${ip}`, 5, 10 * 60 * 1000)) {
+      return wangFail(res, 429, '注册尝试过于频繁，请稍后再试', 429);
+    }
+    if (!wangAdminInviteCode) {
+      return wangFail(res, 503, '管理员注册未启用：请在 .env 中配置 ADMIN_INVITE_CODE');
+    }
+
+    const inviteCode = String(body.inviteCode || '').trim();
+    if (!wangSafeEqual(inviteCode, wangAdminInviteCode)) {
+      return wangFail(res, 403, '邀请码错误，请联系项目负责人', 403);
+    }
+
+    const username = String(body.username || '').trim();
+    const password = String(body.password || '');
+    const realName = String(body.realName || '').trim();
+    const phone = String(body.phone || '').trim();
+    const email = String(body.email || '').trim();
+
+    if (!/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(username)) return wangFail(res, 400, '用户名需以字母开头，4-20 位字母、数字或下划线');
+    if (!/^(?=.*[A-Za-z])(?=.*\d)\S{8,20}$/.test(password)) return wangFail(res, 400, '密码需为 8-20 位，且同时包含字母与数字');
+    if (!realName) return wangFail(res, 400, '请填写管理员姓名');
+    if (!/^1[3-9]\d{9}$/.test(phone)) return wangFail(res, 400, '请输入正确的 11 位手机号');
+    if (email && !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(email)) return wangFail(res, 400, '邮箱格式不正确');
+    if (!wangCheckCaptcha(body.captchaId, body.captcha)) return wangFail(res, 400, '图形验证码错误或已过期');
+    if (wangDb.prepare('SELECT id FROM wang_users WHERE username = ?').get(username)) return wangFail(res, 409, '用户名已被注册');
+
+    const { salt, hash } = wangHashPassword(password);
+    const info = wangDb.prepare(`
+      INSERT INTO wang_users (username, password_hash, salt, real_name, phone, email, role, status, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, 'admin', 1, ?)
+    `).run(username, hash, salt, realName, phone, email, wangNow());
+    const token = wangCreateSession(Number(info.lastInsertRowid));
+    return wangOk(res, {
+      token,
+      user: {
+        id: Number(info.lastInsertRowid), username, real_name: realName,
+        phone, email, role: 'admin', created_at: wangNow()
+      }
+    }, '管理员注册成功');
   }
 
   if (p === '/api/user/login' && method === 'POST') {

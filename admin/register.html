@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- 姓名：王一鸣  学号：24002060518  时间：2026-12-14 -->
+<title>管理员注册 - 农行后台管理（课程演示）</title>
+<meta name="description" content="中国农业银行主题网站后台管理员注册：需输入项目邀请码，防止公开注册。">
+<link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+<link rel="stylesheet" href="../css/wangicon.css">
+<link rel="stylesheet" href="../css/wangyiming.css">
+<link rel="stylesheet" href="../css/wangadmin.css">
+</head>
+<body>
+<main class="wang-admin-login">
+  <section class="wang-admin-login__visual">
+    <img src="../images/hero-city.jpg" alt="现代金融商务建筑">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="width:44px;height:44px;display:inline-block">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="#0E5340"/><path d="M24 8.5c6.6 4.2 10.4 9.2 10.4 14.8 0 7.6-4.8 12.6-10.4 14.9-5.6-2.3-10.4-7.3-10.4-14.9C13.6 17.7 17.4 12.7 24 8.5z" fill="#C6A45E"/><path d="M24 12.6v23.4M24 21.2l6.2-4.4M24 26.5l-6.2-4.4" stroke="#0B3A2A" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </span>
+      <div><div style="font-family:var(--wang-font-display);font-size:18px;letter-spacing:.14em">中国农业银行</div><div style="font-size:8px;letter-spacing:.14em;color:rgba(255,255,255,.4)">ADMIN CONSOLE</div></div>
+    </div>
+    <div>
+      <p class="wang-hero__eyebrow">INVITE ONLY</p>
+      <h1 class="wang-admin-login__title">邀请制注册<br><em>安全进入后台</em></h1>
+      <p class="wang-admin-login__desc">管理员注册需要项目邀请码，避免任何访客自行注册为管理员。注册成功后即可进入仪表盘、产品、分类、用户与咨询记录管理。</p>
+    </div>
+    <p style="font-size:11px;color:rgba(255,255,255,.3)">© 2026 王一鸣 · 24002060518 · 课程演示系统</p>
+  </section>
+  <section class="wang-admin-login__panel">
+    <div class="wang-admin-login__form" style="max-width:400px">
+      <h1>管理员注册</h1>
+      <p>请输入邀请码与管理员信息</p>
+      <form id="wangAdminRegisterForm" novalidate>
+        <div class="wang-field" data-field="inviteCode">
+          <label class="wang-field__label" for="wangRegInvite">邀请码</label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-shield"></i>
+            <input class="wang-input" type="text" id="wangRegInvite" autocomplete="off" placeholder="请输入项目管理员邀请码">
+          </div>
+          <p class="wang-field__error">请输入正确的邀请码</p>
+        </div>
+        <div class="wang-field" data-field="username">
+          <label class="wang-field__label" for="wangRegUser">管理员账号</label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-user"></i>
+            <input class="wang-input" type="text" id="wangRegUser" autocomplete="username" placeholder="字母开头，4-20 位">
+          </div>
+          <p class="wang-field__error">用户名需以字母开头，4-20 位字母、数字或下划线</p>
+        </div>
+        <div class="wang-field" data-field="realName">
+          <label class="wang-field__label" for="wangRegName">管理员姓名</label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-note"></i>
+            <input class="wang-input" type="text" id="wangRegName" autocomplete="name" placeholder="请输入真实姓名">
+          </div>
+          <p class="wang-field__error">请输入管理员姓名</p>
+        </div>
+        <div class="wang-field" data-field="phone">
+          <label class="wang-field__label" for="wangRegPhone">手机号</label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-phone"></i>
+            <input class="wang-input" type="tel" id="wangRegPhone" maxlength="11" autocomplete="tel" placeholder="11 位手机号">
+          </div>
+          <p class="wang-field__error">请输入正确的 11 位手机号</p>
+        </div>
+        <div class="wang-field" data-field="password">
+          <label class="wang-field__label" for="wangRegPass">登录密码</label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-shield"></i>
+            <input class="wang-input has-toggle" type="password" id="wangRegPass" autocomplete="new-password" placeholder="8-20 位，含字母与数字">
+            <button type="button" class="wang-field__toggle" data-toggle="wangRegPass" aria-label="显示或隐藏密码"><i class="wang-icon icon-eye"></i></button>
+          </div>
+          <p class="wang-field__error">密码需为 8-20 位，且同时包含字母与数字</p>
+        </div>
+        <div class="wang-field" data-field="confirm">
+          <label class="wang-field__label" for="wangRegConfirm">确认密码</label>
+          <div class="wang-field__wrap">
+            <i class="wang-icon icon-check"></i>
+            <input class="wang-input" type="password" id="wangRegConfirm" autocomplete="new-password" placeholder="请再次输入密码">
+          </div>
+          <p class="wang-field__error">两次输入的密码不一致</p>
+        </div>
+        <div class="wang-field" data-field="captcha">
+          <label class="wang-field__label" for="wangRegCaptcha">图形验证码</label>
+          <div class="wang-captcha">
+            <input class="wang-input" type="text" id="wangRegCaptcha" maxlength="3" placeholder="请输入计算结果" autocomplete="off">
+            <button type="button" class="wang-captcha__img" id="wangRegCaptchaImg" aria-label="点击刷新验证码">加载中</button>
+          </div>
+          <p class="wang-field__error">验证码错误</p>
+        </div>
+        <button type="submit" class="wang-btn wang-btn--primary wang-btn--block" id="wangAdminRegisterSubmit">创建管理员账号</button>
+      </form>
+      <div class="wang-admin-login__demo">邀请码由项目负责人在 <strong>.env</strong> 的 <strong>ADMIN_INVITE_CODE</strong> 中配置；本页仅用于课程演示，不开放公开注册。</div>
+      <p style="text-align:center;font-size:12px;color:var(--wang-muted);margin-top:14px">已有管理员账号？<a href="login.html" style="color:var(--wang-green-700);text-decoration:underline">返回登录</a></p>
+      <p style="text-align:center;font-size:12px;color:var(--wang-muted);margin-top:10px"><a href="../index.html" style="color:var(--wang-green-700)">← 返回网站首页</a></p>
+    </div>
+  </section>
+</main>
+<script src="../js/wang-common.js"></script>
+<script src="../js/wang-admin-register.js"></script>
+</body>
+</html>
