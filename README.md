@@ -12,8 +12,8 @@
 | 选题 | 中国农业银行主题网站（自拟题目，原创原型路径） |
 | 所选端 | PC 端（1440 设计基准，兼顾 1080/860 宽度优雅降级） |
 | 后端路径 | **路径 A：真实后端 + 真实数据库**（Node.js 原生 http + SQLite） |
-| 前台页面 | 11 个：首页、列表、详情、搜索、登录、注册、个人中心、关于、AI 客服、利率工具、网点查询 |
-| 后台页面 | 6 个：登录、仪表盘、产品、分类、用户、咨询记录 |
+| 前台页面 | 12 个：首页、列表、详情、搜索、登录、注册、个人中心、关于、AI 客服、利率工具、网点查询、风险测评 |
+| 后台页面 | 7 个：登录、邀请码注册、仪表盘、产品、分类、用户、咨询记录 |
 | 前端接口 | 24 个公共/用户接口 + 17 个后台管理接口 |
 | 数据库实体 | 10 张表，其中 5 个业务实体具备后台管理能力 |
 | 视觉素材 | 10 张 AI 生成图片（本地）、自绘 logo、自绘 iconfont（26 个图标） |
@@ -75,6 +75,7 @@ SQLite：wang_users / wang_products / wang_categories /
 
    - 前台首页：<http://localhost:5173/index.html>
    - 后台入口：<http://localhost:5173/admin/login.html>
+   - 管理员注册：<http://localhost:5173/admin/register.html>（需 `.env` 中的邀请码）
 
 4. 首次启动会自动创建 `backend/wang.db` 并写入建表语句与测试数据。
    如需重置数据库：停止服务，删除 `backend/wang.db` 及其 `-wal/-shm` 文件后重新启动。
@@ -92,17 +93,22 @@ SQLite：wang_users / wang_products / wang_categories /
 
 ### 智能客服大模型配置（可选）
 
-默认使用**本地知识库检索**，无需任何密钥即可完整运行。若需接入大模型，在启动前设置环境变量（密钥只存在服务端，前端不可见）：
+默认使用**本地知识库检索**，无需任何密钥即可完整运行。若需接入大模型，复制 `.env.example` 为 `.env` 并填写密钥（服务启动时自动读取；`.env` 已被 Git 忽略，密钥只存在服务端）：
 
 ```bash
-# OpenAI 兼容接口，可替换为 DeepSeek / 阿里云百炼 / 火山方舟等
-set LLM_API_KEY=你的密钥
-set LLM_BASE_URL=https://api.deepseek.com/v1
-set LLM_MODEL=deepseek-chat
-node backend/server.js
+# .env 示例（OpenAI 兼容接口，默认可直连硅基流动）
+LLM_API_KEY=你的密钥
+LLM_BASE_URL=https://api.siliconflow.cn/v1
+LLM_MODEL=Qwen/Qwen2.5-7B-Instruct
+PORT=5173
+ADMIN_INVITE_CODE=你的管理员邀请码
 ```
 
 未配置或调用失败时自动降级为本地知识库回答，保证演示稳定。
+
+### 后台管理员注册（邀请码）
+
+后台不开放公开注册：`admin/register.html` 必须填写 `.env` 中的 `ADMIN_INVITE_CODE` 才能创建管理员账号，避免任何访客自行注册为管理员。未配置邀请码时接口返回 503，邀请码错误返回 403，同一 IP 10 分钟内最多尝试 5 次；注册成功即返回 `admin` 角色的 token，可直接进入仪表盘。
 
 ## 五、主要功能
 
@@ -117,11 +123,13 @@ node backend/server.js
 - **AI 智能客服**：多轮对话、快捷提问、等待动画、会话本地记忆、回答来源标识。
 - **利率工具**：存贷款利率表、收益计算器、Canvas 收益曲线。
 - **网点查询**：城市筛选、关键词搜索、分页、预约弹窗。
+- **风险测评**：6 题问卷、R1-R3 适当性匹配、四维加权评分、Canvas 雷达图、历次测评对比与产品推荐。
 - **关于农行**：品牌简介、发展历程、FAQ 手风琴、联系方式。
 
 ### 后台
 
 - 管理员登录与角色校验，未登录访问管理接口返回 401。
+- 邀请码注册：管理员注册页需校验 `ADMIN_INVITE_CODE`，错误邀请码 403、未配置 503，注册成功直接获得 `admin` 角色。
 - 仪表盘：4 个 KPI + 分类环形图 + 注册趋势 + 风险分布 + 热门产品 + 咨询意图，全部来自 `/api/admin/stats/overview`。
 - 产品 / 分类 / 用户 / 咨询记录四个实体：列表、搜索、分页、新增、编辑、删除，所有改动实时反映到前台。
 
@@ -140,6 +148,7 @@ node backend/server.js
 | GET | `/api/stats/public` | 首页统计 |
 | GET | `/api/captcha` | 图形验证码（返回 SVG） |
 | POST | `/api/user/register` / `login` / `logout` | 注册 / 登录 / 退出 |
+| POST | `/api/admin/register` | 管理员邀请码注册（无需登录，需邀请码） |
 | GET/PUT | `/api/user/me`、`/api/user/profile`、`/api/user/password` | 当前用户与资料 |
 | GET/POST/DELETE | `/api/user/favorites` | 收藏 |
 | POST | `/api/ai/chat` | 智能客服 |
