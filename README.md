@@ -157,17 +157,15 @@ ADMIN_INVITE_CODE=你的管理员邀请码
 
 ## 七、项目发布
 
-- 本地 Git 仓库已完成按功能拆分的多次规范提交（Conventional Commits），提交记录见 `screenshots/git-log.png` 与项目报告。
-- 发布方式（二选一）：
-  1. **Git 发布**：在 GitHub / Gitee 新建公开仓库，执行下方命令推送，并将仓库地址填写到此处与项目报告；
-  2. **网络平台发布**：将前端、后端与数据库部署到支持 Node.js 的平台后，填写访问网址。
+- **公开仓库地址**：<https://gitee.com/sxywym/24002060518-wangyiming-web>（Gitee 公开仓库，所有人可见，无需登录即可访问）
+- 本地 Git 仓库已完成按功能拆分的 21 次规范提交（Conventional Commits），提交记录见 `screenshots/git-log.png`、发布页面见 `screenshots/publish-online.png`。
+- 如需在其他网络平台发布：将前端、后端与数据库部署到支持 Node.js 的平台后，把访问网址补充到此处与项目报告。
 
 ```bash
-git remote add origin <你的公开仓库地址>
-git push -u origin main
+git clone https://gitee.com/sxywym/24002060518-wangyiming-web.git
+cd 24002060518-wangyiming-web
+node backend/server.js
 ```
-
-> 说明：公开仓库地址需要由项目本人使用自己的 Git 账号推送后生成，本项目已在本地完成全部提交历史，推送后即可满足验收要求。
 
 ## 八、演示视频
 
