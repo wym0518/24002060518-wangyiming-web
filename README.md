@@ -1,9 +1,9 @@
 # 中国农业银行主题网站（课程演示）
 
 > 《高级网页设计 I》三级项目 · 网站设计与实现
-> 姓名：王一鸣　学号：24002060518　开发时间：2026-11-18 至 2026-12-07
+> 姓名：王一鸣　学号：24002060518　开发时间：2026-11-18 至 2026-12-14
 
-本项目参考中国农业银行品牌气质与信息架构，**自主设计并实现**一个 PC 端金融主题网站，包含 11 个前台页面、6 个后台管理页面、真实 Node.js 后端与 SQLite 数据库、RESTful 接口、智能客服（LLM）与数据可视化仪表盘。**本站为课程教学演示站点，非中国农业银行官方网站，所有业务数据均为教学模拟数据。**
+本项目参考中国农业银行品牌气质与信息架构，**自主设计并实现**一个 PC 端金融主题网站，包含 12 个前台页面、7 个后台管理页面、真实 Node.js 后端与 SQLite 数据库、RESTful 接口、智能客服（LLM）、风险测评与数据可视化仪表盘。**本站为课程教学演示站点，非中国农业银行官方网站，所有业务数据均为教学模拟数据。**
 
 ## 一、项目概况
 
@@ -14,8 +14,8 @@
 | 后端路径 | **路径 A：真实后端 + 真实数据库**（Node.js 原生 http + SQLite） |
 | 前台页面 | 12 个：首页、列表、详情、搜索、登录、注册、个人中心、关于、AI 客服、利率工具、网点查询、风险测评 |
 | 后台页面 | 7 个：登录、邀请码注册、仪表盘、产品、分类、用户、咨询记录 |
-| 前端接口 | 24 个公共/用户接口 + 17 个后台管理接口 |
-| 数据库实体 | 10 张表，其中 5 个业务实体具备后台管理能力 |
+| 前端接口 | 45 个（公共 / 用户 28 个 + 后台管理 17 个） |
+| 数据库实体 | 11 张表（10 张业务表 + sqlite_sequence），其中 4 个业务实体具备后台管理能力 |
 | 视觉素材 | 10 张 AI 生成图片（本地）、自绘 logo、自绘 iconfont（26 个图标） |
 | 第三方库 | **无**（未使用任何前端框架、UI 库、CDN） |
 
@@ -45,8 +45,8 @@ SQLite：wang_users / wang_products / wang_categories /
 24002060518-王一鸣-三级项目/
 ├── index.html / list.html / detail.html / search.html
 ├── login.html / register.html / profile.html / about.html
-├── ai.html / rate.html / branch.html
-├── admin/                 login.html index.html products.html categories.html users.html messages.html
+├── ai.html / rate.html / branch.html / risk.html
+├── admin/                 login.html register.html index.html products.html categories.html users.html messages.html
 ├── css/                   wangyiming.css  wangadmin.css  wangicon.css
 ├── js/                    wang-common.js  wang-home.js  ...  wang-admin-*.js
 ├── images/                hero-*.jpg  product-*.jpg  news-*.jpg  favicon.svg
