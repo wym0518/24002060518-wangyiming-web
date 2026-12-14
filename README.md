@@ -158,7 +158,7 @@ ADMIN_INVITE_CODE=你的管理员邀请码
 ## 七、项目发布
 
 - **公开仓库地址**：<https://gitee.com/sxywym/24002060518-wangyiming-web>（Gitee 公开仓库，所有人可见，无需登录即可访问）
-- 本地 Git 仓库已完成按功能拆分的 22 次规范提交（Conventional Commits），提交记录见 `screenshots/git-log.png`、发布页面见 `screenshots/publish-online.png`。
+- 本地 Git 仓库已完成按功能拆分的 20 余次规范提交（Conventional Commits），提交记录见 `screenshots/git-log.png`、发布页面见 `screenshots/publish-online.png`。
 - 如需在其他网络平台发布：将前端、后端与数据库部署到支持 Node.js 的平台后，把访问网址补充到此处与项目报告。
 
 ```bash
